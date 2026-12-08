@@ -1,26 +1,32 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Rohan Salunkhe | Aerospace Engineer</title>
+<title>Rohan Salunkhe | Aerospace Engineer — CFD, Aeroacoustics & Propulsion</title>
 
 <meta name="description"
-content="Rohan Salunkhe — Aerospace Engineer specializing in CFD, CAE, Aeroacoustics, FEM and Engineering Simulation.">
+      content="Rohan Salunkhe — M.Tech Aerospace Engineering, IIT Kharagpur. CFD, LES aeroacoustics of supersonic jets, turbomachinery, gas-turbine propulsion and HPC. Projects, experience and resume.">
+<meta name="author" content="Rohan Salunkhe">
+<meta name="theme-color" content="#030914">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rohan Salunkhe | Aerospace Engineer">
+<meta property="og:description" content="CFD, supersonic-jet aeroacoustics, turbomachinery and propulsion — M.Tech Aerospace, IIT Kharagpur.">
+<meta property="og:url" content="https://ae-rohan.github.io/">
+<meta property="og:image" content="https://ae-rohan.github.io/assets/img/inlet-mach.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030914'/%3E%3Cpath d='M8 34 L44 30 L58 32 L44 34 Z M36 31 L22 14 L28 31 Z M36 33 L22 50 L28 33 Z' fill='%2355b8ff'/%3E%3C/svg%3E">
 
 <style>
-
 /* =========================================================
    GLOBAL
 ========================================================= */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 :root {
@@ -31,37 +37,24 @@ content="Rohan Salunkhe — Aerospace Engineer specializing in CFD, CAE, Aeroaco
     --muted: #9eafc2;
     --accent: #55b8ff;
     --accent2: #8bd8ff;
-    --border: rgba(255,255,255,0.10);
+    --warm: #f5a524;
+    --border: rgba(255, 255, 255, 0.10);
     --max-width: 1180px;
+    --radius: 14px;
 }
 
 html {
     background: var(--bg);
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
-    font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Arial,
-        sans-serif;
-
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     background:
-        radial-gradient(
-            circle at 80% 10%,
-            rgba(35,130,210,0.12),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 10% 70%,
-            rgba(20,100,180,0.08),
-            transparent 30%
-        ),
+        radial-gradient(circle at 80% 10%, rgba(35, 130, 210, 0.12), transparent 35%),
+        radial-gradient(circle at 10% 70%, rgba(20, 100, 180, 0.08), transparent 30%),
         var(--bg);
-
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
@@ -72,11 +65,19 @@ a {
     text-decoration: none;
 }
 
+img {
+    max-width: 100%;
+    display: block;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
 
 /* =========================================================
-   PARTICLE BACKGROUND
+   BACKGROUND
 ========================================================= */
-
 #spaceCanvas {
     position: fixed;
     inset: 0;
@@ -93,114 +94,121 @@ a {
     z-index: 0;
     pointer-events: none;
     opacity: 0.11;
-
     background-image:
-        linear-gradient(
-            rgba(85,184,255,0.08) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(85,184,255,0.08) 1px,
-            transparent 1px
-        );
-
+        linear-gradient(rgba(85, 184, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85, 184, 255, 0.08) 1px, transparent 1px);
     background-size: 80px 80px;
-
-    transform:
-        perspective(500px)
-        rotateX(58deg)
-        scale(1.7);
-
+    transform: perspective(500px) rotateX(58deg) scale(1.7);
     transform-origin: center bottom;
 }
 
 .aerospace-glow {
     position: fixed;
-
     width: 500px;
     height: 500px;
-
     border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(85,184,255,0.09),
-            transparent 70%
-        );
-
+    background: radial-gradient(circle, rgba(85, 184, 255, 0.09), transparent 70%);
     top: 10%;
     right: -180px;
-
     filter: blur(20px);
-
     z-index: 0;
     pointer-events: none;
-
-    animation:
-        glowFloat
-        8s ease-in-out
-        infinite alternate;
+    animation: glowFloat 8s ease-in-out infinite alternate;
 }
 
 @keyframes glowFloat {
-
-    from {
-        transform: translateY(-20px);
-    }
-
-    to {
-        transform: translateY(40px);
-    }
+    from { transform: translateY(-20px); }
+    to { transform: translateY(40px); }
 }
 
+/* =========================================================
+   FIGHTER JET FLY-BY
+========================================================= */
+#fighterJet {
+    position: fixed;
+    width: 380px;
+    height: 175px;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    pointer-events: none;
+    color: rgba(155, 220, 255, 0.22);
+    filter:
+        drop-shadow(0 0 10px rgba(85, 184, 255, 0.40))
+        drop-shadow(0 0 35px rgba(85, 184, 255, 0.18));
+    transform: translate3d(-450px, 28vh, 0) rotate(-5deg);
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#fighterJet svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.jet-body { fill: currentColor; }
+.jet-highlight { fill: rgba(225, 245, 255, 0.30); }
+.jet-cockpit { fill: rgba(100, 190, 240, 0.45); }
+.jet-engine { fill: rgba(30, 80, 115, 0.75); }
+
+.jet-exhaust {
+    position: absolute;
+    width: 120px;
+    height: 25px;
+    left: -95px;
+    top: 75px;
+    background: linear-gradient(90deg, transparent, rgba(70, 170, 255, 0.08), rgba(110, 215, 255, 0.85), rgba(255, 255, 255, 0.40), transparent);
+    filter: blur(6px);
+    clip-path: polygon(100% 50%, 75% 10%, 0 40%, 0 60%, 75% 90%);
+    animation: exhaustFlicker 0.12s infinite alternate;
+}
+
+.contrail {
+    position: absolute;
+    width: 340px;
+    height: 3px;
+    left: -320px;
+    top: 86px;
+    background: linear-gradient(90deg, transparent, rgba(160, 220, 255, 0.35));
+    filter: blur(2px);
+}
+
+@keyframes exhaustFlicker {
+    from { opacity: 0.7; transform: scaleX(0.92); }
+    to { opacity: 1; transform: scaleX(1.05); }
+}
 
 /* =========================================================
    NAVIGATION
 ========================================================= */
-
 nav {
     position: fixed;
-
     top: 0;
     left: 0;
-
     width: 100%;
-
     z-index: 100;
-
-    background:
-        rgba(3,9,20,0.75);
-
-    backdrop-filter:
-        blur(18px);
-
-    border-bottom:
-        1px solid var(--border);
+    background: rgba(3, 9, 20, 0.75);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
 }
 
 .nav-container {
     max-width: var(--max-width);
-
     height: 72px;
-
     margin: auto;
-
     padding: 0 25px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
+    gap: 20px;
 }
 
 .logo {
     font-size: 21px;
-
     font-weight: 800;
-
     letter-spacing: 1px;
 }
 
@@ -210,29 +218,99 @@ nav {
 
 .nav-links {
     list-style: none;
-
     display: flex;
-
-    gap: 27px;
+    align-items: center;
+    gap: 26px;
 }
 
 .nav-links a {
     color: var(--muted);
-
     font-size: 14px;
-
-    transition: 0.3s;
+    transition: color 0.3s;
+    position: relative;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--accent);
 }
 
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.nav-links .nav-cta {
+    color: #03101c;
+    background: var(--accent);
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.nav-links .nav-cta:hover {
+    color: #03101c;
+    background: var(--accent2);
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    color: var(--text);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    position: relative;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.nav-toggle span::before,
+.nav-toggle span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after { top: 6px; }
+
+nav.open .nav-toggle span { background: transparent; }
+nav.open .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
+nav.open .nav-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* scroll progress bar */
+.scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
 
 /* =========================================================
-   MAIN
+   LAYOUT
 ========================================================= */
-
 main,
 section,
 footer {
@@ -241,61 +319,108 @@ footer {
 }
 
 section {
-    padding:
-        110px 25px;
+    padding: 110px 25px;
 }
 
 .container {
     max-width: var(--max-width);
-
     margin: auto;
 }
 
 .section-label {
     color: var(--accent);
-
     font-size: 12px;
-
     letter-spacing: 3px;
-
     text-transform: uppercase;
-
     margin-bottom: 12px;
 }
 
 .section-title {
-    font-size:
-        clamp(32px, 5vw, 46px);
-
+    font-size: clamp(32px, 5vw, 46px);
     line-height: 1.1;
-
-    margin-bottom: 48px;
+    margin-bottom: 18px;
 }
 
+.section-intro {
+    color: var(--muted);
+    max-width: 720px;
+    margin-bottom: 44px;
+    font-size: 16px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, border-color 0.3s, background 0.3s, color 0.3s;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-primary {
+    color: #03101c;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background: var(--accent2);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
 
 /* =========================================================
    HERO
 ========================================================= */
-
 .hero {
     min-height: 100vh;
-
     display: flex;
-
     align-items: center;
-
     padding-top: 130px;
-
     overflow: hidden;
 }
 
 .hero-container {
     width: 100%;
-
     max-width: var(--max-width);
-
     margin: auto;
-
     position: relative;
     z-index: 6;
 }
@@ -303,7 +428,7 @@ section {
 .hero-name-bg {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 42%;
     transform: translate(-50%, -50%);
     width: 100vw;
     text-align: center;
@@ -311,70 +436,59 @@ section {
     line-height: 0.8;
     font-weight: 900;
     letter-spacing: -10px;
-    color: rgba(85,184,255,0.055);
+    color: rgba(85, 184, 255, 0.055);
     white-space: nowrap;
     user-select: none;
     z-index: 1;
 }
 
-.hero-cutout-area {
-    position: absolute;
-    right: 5%;
-    bottom: 0;
-    width: 360px;
-    height: 500px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 4;
-    pointer-events: none;
+.hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 7;
 }
 
-.cutout-placeholder {
-    width: 360px;
-    height: auto;
-    display: block;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    object-fit: contain;
-    object-position: bottom center;
-    filter: drop-shadow(0 0 22px rgba(85,184,255,0.16));
+.pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3ddc97;
+    box-shadow: 0 0 0 0 rgba(61, 220, 151, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    70% { box-shadow: 0 0 0 10px rgba(61, 220, 151, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(61, 220, 151, 0); }
 }
 
 .hero-tag {
     color: var(--accent);
-
     font-size: 13px;
-
     letter-spacing: 3px;
-
     text-transform: uppercase;
-
-    margin-bottom: 22px;
-
+    margin-bottom: 18px;
     position: relative;
     z-index: 7;
 }
 
 .hero h1 {
-    font-size:
-        clamp(48px, 8vw, 92px);
-
+    font-size: clamp(46px, 8vw, 92px);
     line-height: 0.98;
-
     letter-spacing: -3px;
-
     max-width: 900px;
-
-    margin-bottom: 28px;
-
+    margin-bottom: 26px;
     position: relative;
     z-index: 7;
-}
-
-.hero h1 .hero-accent {
-    color: var(--accent);
 }
 
 .hero h1 span {
@@ -383,100 +497,71 @@ section {
 
 .hero-subtitle {
     max-width: 720px;
-
     color: var(--muted);
-
-    font-size:
-        clamp(18px, 2vw, 22px);
-
-    margin-bottom: 38px;
-
+    font-size: clamp(17px, 2vw, 21px);
+    margin-bottom: 36px;
     position: relative;
     z-index: 7;
+}
+
+.hero-subtitle .rotator {
+    color: var(--text);
+    font-weight: 600;
+    border-right: 2px solid var(--accent);
+    padding-right: 3px;
+    white-space: nowrap;
 }
 
 .hero-buttons {
     display: flex;
-
     gap: 14px;
-
     flex-wrap: wrap;
-
     position: relative;
     z-index: 7;
 }
 
-.btn {
-    display: inline-flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding:
-        13px 22px;
-
-    border-radius: 7px;
-
-    font-size: 14px;
-
-    font-weight: 700;
-
-    border:
-        1px solid var(--border);
-
-    transition:
-        transform 0.3s,
-        border-color 0.3s,
-        background 0.3s;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 64px;
+    max-width: 900px;
+    position: relative;
+    z-index: 7;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
+.stat {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    background: rgba(8, 22, 38, 0.6);
+    backdrop-filter: blur(10px);
 }
 
-.btn-primary {
-    color: #03101c;
-
-    background: var(--accent);
+.stat strong {
+    display: block;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--accent2);
 }
 
-.btn-primary:hover {
-    background: var(--accent2);
+.stat span {
+    font-size: 12.5px;
+    color: var(--muted);
 }
-
-.btn-outline {
-    background:
-        rgba(255,255,255,0.025);
-
-    color: var(--text);
-}
-
-.btn-outline:hover {
-    border-color: var(--accent);
-
-    color: var(--accent);
-}
-
 
 /* =========================================================
    ABOUT
 ========================================================= */
-
 .about-grid {
     display: grid;
-
-    grid-template-columns:
-        1.4fr 0.8fr;
-
+    grid-template-columns: 1.4fr 0.8fr;
     gap: 60px;
-
     align-items: start;
 }
 
 .about-text {
     color: var(--muted);
-
     font-size: 17px;
 }
 
@@ -484,45 +569,30 @@ section {
     margin-bottom: 20px;
 }
 
-.about-card {
-    background:
-        linear-gradient(
-            145deg,
-            rgba(15,34,56,0.82),
-            rgba(7,18,31,0.68)
-        );
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 14px;
-
-    padding: 28px;
-
-    backdrop-filter:
-        blur(12px);
-
-    box-shadow:
-        0 20px 60px
-        rgba(0,0,0,0.22);
+.about-text strong {
+    color: var(--text);
+    font-weight: 600;
 }
 
-.about-card h3 {
-    margin-bottom: 18px;
+.card {
+    background: linear-gradient(145deg, rgba(15, 34, 56, 0.82), rgba(7, 18, 31, 0.68));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+}
+
+.card h3 {
+    margin-bottom: 14px;
 }
 
 .info {
     display: flex;
-
     justify-content: space-between;
-
     gap: 20px;
-
-    padding: 13px 0;
-
-    border-bottom:
-        1px solid var(--border);
-
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
     font-size: 14px;
 }
 
@@ -534,233 +604,45 @@ section {
     color: var(--muted);
 }
 
-
-/* =========================================================
-   SKILLS
-========================================================= */
-
-.skills-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3,1fr);
-
-    gap: 18px;
+.info span:last-child {
+    text-align: right;
 }
-
-.skill-card {
-    position: relative;
-
-    overflow: hidden;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(15,32,53,0.75),
-            rgba(7,17,30,0.75)
-        );
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 12px;
-
-    padding: 27px;
-
-    backdrop-filter:
-        blur(10px);
-
-    transition:
-        transform 0.35s,
-        border-color 0.35s;
-}
-
-.skill-card::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -100%;
-
-    width: 100%;
-    height: 1px;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            var(--accent),
-            transparent
-        );
-
-    transition: 0.6s;
-}
-
-.skill-card:hover {
-    transform:
-        translateY(-7px);
-
-    border-color:
-        rgba(85,184,255,0.45);
-}
-
-.skill-card:hover::before {
-    left: 100%;
-}
-
-.skill-card h3 {
-    color: var(--accent);
-
-    margin-bottom: 12px;
-
-    font-size: 19px;
-}
-
-.skill-card p {
-    color: var(--muted);
-
-    font-size: 14px;
-}
-
-
-/* =========================================================
-   PROJECTS
-========================================================= */
-
-.projects {
-    background:
-        linear-gradient(
-            180deg,
-            transparent,
-            rgba(6,18,31,0.72),
-            transparent
-        );
-}
-
-.project-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2,1fr);
-
-    gap: 22px;
-}
-
-.project-card {
-    position: relative;
-
-    overflow: hidden;
-
-    background:
-        rgba(8,22,38,0.78);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 14px;
-
-    padding: 32px;
-
-    backdrop-filter:
-        blur(12px);
-
-    transition:
-        transform 0.35s,
-        border-color 0.35s;
-}
-
-.project-card:hover {
-    transform:
-        translateY(-8px);
-
-    border-color:
-        rgba(85,184,255,0.5);
-}
-
-.project-number {
-    color: var(--accent);
-
-    font-size: 12px;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 14px;
-}
-
-.project-card h3 {
-    font-size: 23px;
-
-    margin-bottom: 13px;
-}
-
-.project-card p {
-    color: var(--muted);
-
-    font-size: 15px;
-
-    margin-bottom: 20px;
-}
-
-.tags {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 8px;
-}
-
-.tag {
-    padding:
-        5px 10px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 20px;
-
-    color: var(--accent2);
-
-    font-size: 11px;
-}
-
 
 /* =========================================================
    EXPERIENCE
 ========================================================= */
-
 .timeline {
-    border-left:
-        1px solid var(--border);
-
+    border-left: 1px solid var(--border);
     margin-left: 10px;
 }
 
 .timeline-item {
     position: relative;
+    padding: 0 0 44px 35px;
+}
 
-    padding:
-        0 0 45px 35px;
+.timeline-item:last-child {
+    padding-bottom: 0;
 }
 
 .timeline-item::before {
     content: "";
-
     position: absolute;
-
     width: 10px;
     height: 10px;
-
     border-radius: 50%;
-
     background: var(--accent);
-
     left: -5px;
-    top: 7px;
+    top: 9px;
+    box-shadow: 0 0 15px rgba(85, 184, 255, 0.65);
+}
 
-    box-shadow:
-        0 0 15px
-        rgba(85,184,255,0.65);
+.timeline-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    align-items: baseline;
 }
 
 .timeline-item h3 {
@@ -769,398 +651,690 @@ section {
 
 .timeline-item .company {
     color: var(--accent);
-
-    margin-top: 4px;
+    margin-top: 2px;
 }
 
 .timeline-item .date {
     color: var(--muted);
-
     font-size: 13px;
-
-    margin:
-        5px 0 10px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
-.timeline-item p {
+.timeline-item ul {
     color: var(--muted);
+    margin: 10px 0 0 18px;
 }
 
+.timeline-item li {
+    margin-bottom: 5px;
+}
+
+.timeline-item li strong {
+    color: var(--text);
+    font-weight: 600;
+}
 
 /* =========================================================
-   RESEARCH
+   PROJECTS
 ========================================================= */
-
-.research-box {
-    position: relative;
-
-    overflow: hidden;
-
-    padding: 42px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 15px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(85,184,255,0.10),
-            rgba(8,22,38,0.75)
-        );
-
-    backdrop-filter:
-        blur(12px);
+.projects {
+    background: linear-gradient(180deg, transparent, rgba(6, 18, 31, 0.72), transparent);
 }
 
-.research-box p {
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+
+.filter {
+    font-family: inherit;
+    font-size: 13px;
     color: var(--muted);
-
-    max-width: 850px;
-
-    font-size: 17px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.25s;
 }
 
-.research-list {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2,1fr);
-
-    gap:
-        13px 30px;
-
-    margin-top: 28px;
-}
-
-.research-list div {
+.filter:hover {
     color: var(--text);
-
-    font-size: 14px;
+    border-color: rgba(85, 184, 255, 0.45);
 }
 
-.research-list div::before {
-    content: "→ ";
+.filter.active {
+    color: #03101c;
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 700;
+}
 
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: rgba(8, 22, 38, 0.82);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+    transform: translateY(-8px);
+    border-color: rgba(85, 184, 255, 0.5);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.project-card.featured {
+    grid-column: span 2;
+}
+
+.project-card.hidden {
+    display: none;
+}
+
+.thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0b1626;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-card.featured .thumb {
+    aspect-ratio: 21 / 9;
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.thumb.light {
+    background: #ffffff;
+}
+
+.thumb.light img {
+    object-fit: contain;
+    padding: 10px;
+}
+
+.project-card:hover .thumb img {
+    transform: scale(1.05);
+}
+
+.thumb svg {
+    width: 100%;
+    height: 100%;
+}
+
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(3, 9, 20, 0.8);
+    border: 1px solid rgba(85, 184, 255, 0.4);
+    color: var(--accent2);
+    backdrop-filter: blur(6px);
+}
+
+.badge.live {
+    border-color: rgba(61, 220, 151, 0.5);
+    color: #3ddc97;
+}
+
+.project-body {
+    padding: 24px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-meta {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.project-card h3 {
+    font-size: 20px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 16px;
+}
+
+.highlight {
+    display: inline-block;
+    color: var(--warm);
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.tag {
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--accent2);
+    font-size: 11px;
+}
+
+.more {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.project-details {
+    display: none;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    background: rgba(1, 5, 12, 0.82);
+    backdrop-filter: blur(8px);
+    overflow-y: auto;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    background: linear-gradient(160deg, #0b1b2e, #06111f);
+    border: 1px solid rgba(85, 184, 255, 0.25);
+    border-radius: 16px;
+    padding: 38px;
+    animation: modalIn 0.35s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    border-color: var(--accent);
     color: var(--accent);
 }
 
+.modal-box h3 {
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.2;
+    margin: 6px 40px 6px 0;
+}
+
+.modal-box .project-meta {
+    margin-bottom: 0;
+}
+
+.modal-box h4 {
+    margin: 24px 0 10px;
+    font-size: 15px;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+}
+
+.modal-box p,
+.modal-box li {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.modal-box ul {
+    margin-left: 18px;
+}
+
+.modal-box li {
+    margin-bottom: 6px;
+}
+
+.modal-box li strong {
+    color: var(--text);
+}
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 22px 0 4px;
+}
+
+.kpi {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.kpi strong {
+    display: block;
+    font-size: 22px;
+    color: var(--accent2);
+    line-height: 1.2;
+}
+
+.kpi span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.gallery figure {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.gallery figure.dark {
+    background: #0b1626;
+}
+
+.gallery img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.gallery figcaption {
+    font-size: 12px;
+    color: var(--muted);
+    background: #08141f;
+    padding: 8px 12px;
+}
+
+.gallery .wide {
+    grid-column: span 2;
+}
+
+.modal-box .tags {
+    margin-top: 24px;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(15, 32, 53, 0.75), rgba(7, 17, 30, 0.75));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.35s, border-color 0.35s;
+}
+
+.skill-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transition: 0.6s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(85, 184, 255, 0.45);
+}
+
+.skill-card:hover::before {
+    left: 100%;
+}
+
+.skill-card h3 {
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.chip {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: rgba(85, 184, 255, 0.08);
+    border: 1px solid rgba(85, 184, 255, 0.18);
+    color: var(--text);
+}
+
+/* =========================================================
+   EDUCATION
+========================================================= */
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.edu-card .year {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.edu-card h3 {
+    margin: 6px 0 4px;
+    font-size: 20px;
+}
+
+.edu-card .school {
+    color: var(--muted);
+}
+
+.edu-card .grade {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 700;
+    color: var(--accent2);
+    border: 1px solid rgba(85, 184, 255, 0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.extras {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.extras ul {
+    list-style: none;
+}
+
+.extras li {
+    color: var(--muted);
+    font-size: 14.5px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.extras li:last-child {
+    border-bottom: none;
+}
+
+.extras li::before {
+    content: "→ ";
+    color: var(--accent);
+}
+
+/* =========================================================
+   RESUME
+========================================================= */
+.resume-wrap {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.resume-points {
+    list-style: none;
+    margin: 18px 0 26px;
+}
+
+.resume-points li {
+    color: var(--muted);
+    padding: 9px 0 9px 28px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+}
+
+.resume-points li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 17px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+}
+
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.resume-frame {
+    border: 1px solid rgba(85, 184, 255, 0.25);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #0b1626;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    aspect-ratio: 1 / 1.3;
+}
+
+.resume-frame object,
+.resume-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.resume-fallback {
+    padding: 40px;
+    color: var(--muted);
+    text-align: center;
+}
 
 /* =========================================================
    CONTACT
 ========================================================= */
-
 .contact {
     text-align: center;
-
     padding-bottom: 120px;
 }
 
-.contact p {
-    max-width: 650px;
-
-    margin:
-        0 auto 30px;
-
-    color: var(--muted);
+.contact .section-intro {
+    margin: 0 auto 30px;
 }
 
 .socials {
     display: flex;
-
     justify-content: center;
-
     gap: 13px;
-
     flex-wrap: wrap;
 }
-
 
 /* =========================================================
    FOOTER
 ========================================================= */
-
 footer {
-    border-top:
-        1px solid var(--border);
-
-    padding:
-        27px 20px;
-
+    border-top: 1px solid var(--border);
+    padding: 27px 20px;
     text-align: center;
-
     color: var(--muted);
-
     font-size: 13px;
-
-    background:
-        rgba(2,7,14,0.65);
+    background: rgba(2, 7, 14, 0.65);
 }
 
-
-/* =========================================================
-   LARGE FIGHTER JET
-========================================================= */
-
-#fighterJet {
-
+.to-top {
     position: fixed;
-
-    width: 380px;
-    height: 175px;
-
-    left: 0;
-    top: 0;
-
-    z-index: 2;
-
-    pointer-events: none;
-
-    color:
-            rgba(155,220,255,0.22);
-
-    filter:
-        drop-shadow(
-            0 0 10px
-            rgba(85,184,255,0.40)
-        )
-        drop-shadow(
-            0 0 35px
-            rgba(85,184,255,0.18)
-        );
-
-    transform:
-        translate3d(
-            -450px,
-            28vh,
-            0
-        )
-        rotate(-5deg);
-
-    will-change:
-        transform;
-
-    opacity: 0;
-
-    transition:
-        opacity 0.5s ease;
-}
-
-#fighterJet svg {
-    width: 100%;
-    height: 100%;
-
-    overflow: visible;
-}
-
-
-/* =========================================================
-   JET DETAILS
-========================================================= */
-
-.jet-body {
-    fill: currentColor;
-}
-
-.jet-highlight {
-        fill:
-        rgba(225,245,255,0.30);
-}
-
-.jet-cockpit {
-        fill:
-        rgba(100,190,240,0.45);
-}
-
-.jet-engine {
-        fill:
-        rgba(30,80,115,0.75);
-}
-
-
-/* =========================================================
-   ENGINE EXHAUST
-========================================================= */
-
-.jet-exhaust {
-
-    position: absolute;
-
-    width: 120px;
-    height: 25px;
-
-    left: -95px;
-    top: 75px;
-
-    transform-origin: right center;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(70,170,255,0.08),
-            rgba(110,215,255,0.85),
-            rgba(255,255,255,0.40),
-            transparent
-        );
-
-    filter:
-        blur(6px);
-
-    clip-path:
-        polygon(
-            100% 50%,
-            75% 10%,
-            0 40%,
-            0 60%,
-            75% 90%
-        );
-
-    animation:
-        exhaustPulse
-        0.13s
-        infinite alternate;
-}
-
-@keyframes exhaustPulse {
-
-    from {
-        transform:
-            scaleX(0.65)
-            scaleY(0.70);
-
-        opacity: 0.45;
-    }
-
-    to {
-        transform:
-            scaleX(1.15)
-            scaleY(1.15);
-
-        opacity: 0.95;
-    }
-}
-
-
-/* =========================================================
-   CONTRAIL
-========================================================= */
-
-.contrail {
-
-    position: absolute;
-
-    width: 330px;
-    height: 10px;
-
-    left: -285px;
-    top: 82px;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            rgba(190,225,245,0.03),
-            rgba(190,225,245,0.18),
-            transparent
-        );
-
-    filter:
-        blur(6px);
-
-    transform:
-        rotate(-2deg);
-
-        opacity: 0.6;
-}
-
-
-/* =========================================================
-   SONIC RING
-========================================================= */
-
-.sonic-ring {
-
-    position: absolute;
-
-    width: 110px;
-    height: 110px;
-
-    left: 200px;
-    top: 32px;
-
+    right: 22px;
+    bottom: 22px;
+    z-index: 90;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-
-    border:
-        1px solid
-        rgba(125,211,252,0.15);
-
-    animation:
-        sonicPulse
-        2.2s
-        infinite;
-
+    border: 1px solid rgba(85, 184, 255, 0.4);
+    background: rgba(3, 9, 20, 0.85);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
     opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
 }
 
-@keyframes sonicPulse {
-
-    0% {
-        transform:
-            scale(0.4);
-
-        opacity: 0;
-    }
-
-    35% {
-        opacity: 0.45;
-    }
-
-    100% {
-        transform:
-            scale(2);
-
-        opacity: 0;
-    }
+.to-top.show {
+    opacity: 1;
+    pointer-events: auto;
 }
 
+.to-top:hover {
+    transform: translateY(-3px);
+}
 
 /* =========================================================
-   MOBILE
+   RESPONSIVE
 ========================================================= */
-
-@media(max-width:800px) {
-
-    .hero-name-bg {
-        font-size: 22vw;
-        letter-spacing: -4px;
+@media (max-width: 1000px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .hero-cutout-area {
-        right: -65px;
-        width: 250px;
-        height: 350px;
-        opacity: 0.75;
+    .skills-grid,
+    .extras {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .cutout-placeholder {
-        width: 250px;
-        height: auto;
-        border-radius: 0;
+    .resume-wrap {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 860px) {
+    .nav-toggle {
+        display: inline-flex;
     }
 
     .nav-links {
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 20px 20px;
+        background: rgba(3, 9, 20, 0.97);
+        border-bottom: 1px solid var(--border);
         display: none;
+    }
+
+    nav.open .nav-links {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 4px;
+        font-size: 16px;
+    }
+
+    .nav-links a.active::after {
+        display: none;
+    }
+
+    .nav-links .nav-cta {
+        text-align: center;
+        margin-top: 8px;
     }
 
     .nav-container {
         height: 64px;
     }
+}
+
+@media (max-width: 800px) {
+    .hero-name-bg {
+        font-size: 22vw;
+        letter-spacing: -4px;
+    }
 
     section {
-        padding:
-            85px 20px;
+        padding: 85px 20px;
     }
 
     .hero {
@@ -1171,15 +1345,34 @@ footer {
         letter-spacing: -2px;
     }
 
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 44px;
+    }
+
     .about-grid,
     .skills-grid,
     .project-grid,
-    .research-list {
+    .edu-grid,
+    .extras,
+    .gallery {
         grid-template-columns: 1fr;
     }
 
-    .research-box {
-        padding: 28px;
+    .project-card.featured {
+        grid-column: auto;
+    }
+
+    .project-card.featured .thumb {
+        aspect-ratio: 16 / 9;
+    }
+
+    .gallery .wide {
+        grid-column: auto;
+    }
+
+    .modal-box {
+        padding: 30px 22px;
     }
 
     #fighterJet {
@@ -1189,1397 +1382,1287 @@ footer {
 
     .jet-exhaust {
         width: 80px;
-
         left: -65px;
-
         top: 51px;
     }
 
     .contrail {
         width: 220px;
-
         left: -190px;
-
         top: 57px;
     }
 }
 
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
     *,
     *::before,
     *::after {
-
-        scroll-behavior:
-            auto !important;
-
-        animation-duration:
-            0.001ms !important;
-
-        animation-iteration-count:
-            1 !important;
-
-        transition-duration:
-            0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
     }
 
-    #spaceCanvas {
+    #spaceCanvas,
+    #fighterJet {
         display: none;
     }
 
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 
+@media print {
+    nav,
+    #spaceCanvas,
+    .space-grid,
+    .aerospace-glow,
+    #fighterJet,
+    .to-top,
+    .resume-frame {
+        display: none !important;
+    }
+}
 </style>
 </head>
 
-
 <body>
 
+<!-- BACKGROUND -->
+<canvas id="spaceCanvas" aria-hidden="true"></canvas>
+<div class="space-grid" aria-hidden="true"></div>
+<div class="aerospace-glow" aria-hidden="true"></div>
 
-<!-- =======================================================
-     BACKGROUND
-======================================================= -->
-
-<canvas id="spaceCanvas"></canvas>
-
-<div class="space-grid"></div>
-
-<div class="aerospace-glow"></div>
-
-
-<!-- =======================================================
-     FIGHTER JET
-======================================================= -->
-
-<div id="fighterJet">
-
+<!-- FIGHTER JET -->
+<div id="fighterJet" aria-hidden="true">
     <div class="jet-exhaust"></div>
-
     <div class="contrail"></div>
-
-    <div class="sonic-ring"></div>
-
-    <svg
-        viewBox="0 0 320 140"
-        xmlns="http://www.w3.org/2000/svg">
-
-        <!-- Main fuselage -->
-
-        <path
-            class="jet-body"
-            d="
-            M15 70
-            L215 58
-            L300 70
-            L215 82
-            L15 70
-            Z
-            "
-        />
-
-        <!-- Nose -->
-
-        <path
-            class="jet-body"
-            d="
-            M205 58
-            L315 70
-            L205 82
-            Z
-            "
-        />
-
-        <!-- Upper main wing -->
-
-        <path
-            class="jet-body"
-            d="
-            M175 61
-            L82 10
-            L110 63
-            Z
-            "
-        />
-
-        <!-- Lower main wing -->
-
-        <path
-            class="jet-body"
-            d="
-            M175 79
-            L82 130
-            L110 77
-            Z
-            "
-        />
-
-        <!-- Upper rear stabilizer -->
-
-        <path
-            class="jet-body"
-            d="
-            M125 62
-            L95 30
-            L110 65
-            Z
-            "
-        />
-
-        <!-- Lower rear stabilizer -->
-
-        <path
-            class="jet-body"
-            d="
-            M125 78
-            L95 110
-            L110 75
-            Z
-            "
-        />
-
-        <!-- Vertical stabilizer -->
-
-        <path
-            class="jet-body"
-            d="
-            M145 60
-            L125 15
-            L160 59
-            Z
-            "
-        />
-
-        <!-- Second stabilizer -->
-
-        <path
-            class="jet-body"
-            d="
-            M155 80
-            L138 112
-            L165 81
-            Z
-            "
-        />
-
-        <!-- Engine -->
-
-        <ellipse
-            class="jet-engine"
-            cx="38"
-            cy="70"
-            rx="25"
-            ry="12"
-        />
-
-        <!-- Cockpit -->
-
-        <path
-            class="jet-cockpit"
-            d="
-            M176 59
-            L205 63
-            L190 52
-            L176 59
-            Z
-            "
-        />
-
-        <!-- Cockpit highlight -->
-
-        <path
-            class="jet-highlight"
-            d="
-            M184 58
-            L197 61
-            L190 55
-            Z
-            "
-        />
-
-        <!-- Wing highlight -->
-
-        <path
-            class="jet-highlight"
-            d="
-            M165 60
-            L102 22
-            L115 60
-            Z
-            "
-        />
-
-        <!-- Fuselage highlight -->
-
-        <path
-            class="jet-highlight"
-            d="
-            M45 68
-            L200 60
-            L235 70
-            L200 66
-            Z
-            "
-        />
-
+    <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
+        <path class="jet-body" d="M15 70 L215 58 L300 70 L215 82 L15 70 Z"/>
+        <path class="jet-body" d="M205 58 L315 70 L205 82 Z"/>
+        <path class="jet-body" d="M175 61 L82 10 L110 63 Z"/>
+        <path class="jet-body" d="M175 79 L82 130 L110 77 Z"/>
+        <path class="jet-body" d="M125 62 L95 30 L110 65 Z"/>
+        <path class="jet-body" d="M125 78 L95 110 L110 75 Z"/>
+        <path class="jet-body" d="M145 60 L125 15 L160 59 Z"/>
+        <path class="jet-body" d="M155 80 L138 112 L165 81 Z"/>
+        <ellipse class="jet-engine" cx="38" cy="70" rx="25" ry="12"/>
+        <path class="jet-cockpit" d="M176 59 L205 63 L190 52 L176 59 Z"/>
+        <path class="jet-highlight" d="M184 58 L197 61 L190 55 Z"/>
+        <path class="jet-highlight" d="M165 60 L102 22 L115 60 Z"/>
+        <path class="jet-highlight" d="M45 68 L200 60 L235 70 L200 66 Z"/>
     </svg>
-
 </div>
 
+<!-- NAVIGATION -->
+<nav id="navbar">
+    <div class="nav-container">
+        <a href="#top" class="logo">AERO<span>HAN</span></a>
 
-<!-- =======================================================
-     NAVIGATION
-======================================================= -->
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <span></span>
+        </button>
 
-<nav>
-
-<div class="nav-container">
-
-    <div class="logo">
-        AEROHAN
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#resume" class="nav-cta">Resume</a></li>
+        </ul>
     </div>
-
-    <ul class="nav-links">
-
-        <li>
-            <a href="#about">
-                About
-            </a>
-        </li>
-
-        <li>
-            <a href="#skills">
-                Skills
-            </a>
-        </li>
-
-        <li>
-            <a href="#projects">
-                Projects
-            </a>
-        </li>
-
-        <li>
-            <a href="#experience">
-                Experience
-            </a>
-        </li>
-
-        <li>
-            <a href="#research">
-                Research
-            </a>
-        </li>
-
-        <li>
-            <a href="#contact">
-                Contact
-            </a>
-        </li>
-
-    </ul>
-
-</div>
-
+    <div class="scroll-progress"></div>
 </nav>
 
-
-<!-- =======================================================
-     MAIN
-======================================================= -->
-
-<main>
-
+<main id="top">
 
 <!-- =======================================================
      HERO
 ======================================================= -->
-
 <section class="hero">
+    <div class="hero-container">
 
-<div class="hero-container">
+        <div class="hero-name-bg" aria-hidden="true">AEROHAN</div>
 
-    <div class="hero-name-bg" aria-hidden="true">
-        AEROHAN
-    </div>
+        <div class="hero-status">
+            <span class="pulse"></span>
+            Open to CFD / aerothermal / propulsion roles — graduating 2027
+        </div>
 
+        <div class="hero-tag">
+            Aerospace Engineer • CFD • Aeroacoustics • Propulsion
+        </div>
 
-    <div class="hero-tag">
-        Aerospace Engineer • CFD • Supersonic Jets • Aeroacoustics
-    </div>
+        <h1>I'm Rohan Salunkhe<span>.</span></h1>
 
-    <h1>
+        <p class="hero-subtitle">
+            M.Tech Aerospace Engineering at IIT Kharagpur. I use simulation to understand
+            <span class="rotator" id="rotator">supersonic jet noise</span>
+            — from LES on supercomputers to turbopump and gas-turbine analysis.
+        </p>
 
-        I'm Rohan Salunkhe.<br>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View My Projects</a>
+            <a href="assets/Rohan_Salunkhe_Resume.pdf" class="btn btn-outline" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+                Download Resume
+            </a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        </div>
 
-    </h1>
-
-    <p class="hero-subtitle">
-        M.Tech Aerospace Engineering at IIT Kharagpur, with a Mechanical Engineering background and hands-on experience in CFD, Supersonic jets, aeroacoustics, turbomachinery and High Performance Computing.
-
-    </p>
-
-    <div class="hero-buttons">
-
-        <a
-            href="#projects"
-            class="btn btn-primary">
-
-            View My Projects
-
-        </a>
-
-        <a
-            href="#contact"
-            class="btn btn-outline">
-
-            Get In Touch
-
-        </a>
+        <div class="stats">
+            <div class="stat"><strong>8.96</strong><span>M.Tech CGPA, IIT Kharagpur</span></div>
+            <div class="stat"><strong>1 yr</strong><span>Industry experience, Atlas Copco</span></div>
+            <div class="stat"><strong>ISRO</strong><span>Research intern, LPSC</span></div>
+            <div class="stat"><strong>120</strong><span>MPI ranks on PARAM Shakti</span></div>
+        </div>
 
     </div>
-
-</div>
-
 </section>
-
 
 <!-- =======================================================
      ABOUT
 ======================================================= -->
-
 <section id="about">
+    <div class="container">
+        <div class="section-label">01 — About Me</div>
+        <h2 class="section-title reveal">Simulation-driven aerospace engineering.</h2>
 
-<div class="container">
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>
+                    I am pursuing an <strong>M.Tech in Aerospace Engineering at IIT Kharagpur</strong>
+                    (CGPA 8.96), after a B.Tech in Mechanical Engineering from Walchand College of
+                    Engineering, Sangli.
+                </p>
+                <p>
+                    My thesis investigates the <strong>aeroacoustics of closely spaced supersonic twin jets</strong>
+                    using wall-resolved WALE-LES and the Ffowcs Williams–Hawkings acoustic analogy, run on the
+                    PARAM Shakti supercomputer. I enjoy the full chain — geometry, meshing, solver setup,
+                    HPC workflows and making sense of the physics in the results.
+                </p>
+                <p>
+                    Before my master's, I spent a year at <strong>Atlas Copco</strong> supporting global product
+                    companies. More recently, I worked at <strong>ISRO's Liquid Propulsion Systems Centre</strong>,
+                    quantifying how blade surface roughness affects turbopump impeller performance.
+                </p>
+            </div>
 
-    <div class="section-label">
-        01 — About Me
-    </div>
-
-    <h2 class="section-title">
-        Mastering Aerospace Engineering.
-    </h2>
-
-    <div class="about-grid">
-
-        <div class="about-text">
-
-            <p>
-                I am pursuing M.Tech in Aerospace Engineering at the Indian Institute of Technology Kharagpur, after completing B.Tech in Mechanical Engineering from Walchand College of Engineering, Sangli.
-            </p>
-
-            <p>
-                My work focuses on Computational Fluid Dynamics, aeroacoustics, compressible flows, propulsion systems and turbomachinery. I enjoy using simulation to understand complex flow physics and engineering performance.
-            </p>
-
-            <p>
-                I have research and industrial experience through LPSC, ISRO and Atlas Copco, along with academic projects involving supersonic jets, variable-geometry supersonic inlets, turbofan cycle analysis and engineering design.
-            </p>
-
+            <div class="card reveal">
+                <h3>Quick Info</h3>
+                <div class="info"><span>Education</span><span>M.Tech Aerospace Engg.</span></div>
+                <div class="info"><span>Institute</span><span>IIT Kharagpur</span></div>
+                <div class="info"><span>Background</span><span>B.Tech Mechanical Engg.</span></div>
+                <div class="info"><span>Experience</span><span>ISRO LPSC · Atlas Copco</span></div>
+                <div class="info"><span>Focus</span><span>CFD · LES · Aeroacoustics</span></div>
+                <div class="info"><span>Certified</span><span>CSWA (Mech. Design, AM)</span></div>
+            </div>
         </div>
-
-
-        <div class="about-card">
-
-            <h3>
-                Quick Info
-            </h3>
-
-            <div class="info">
-                <span>Education</span>
-                <span>M.Tech Aerospace Engineering</span>
-            </div>
-
-            <div class="info">
-                <span>Institute</span>
-                <span>IIT Kharagpur</span>
-            </div>
-
-            <div class="info">
-                <span>Background</span>
-                <span>B.Tech Mechanical Engineering</span>
-            </div>
-
-            <div class="info">
-                <span>Worked at</span>
-                <span>Atlas Copco Group</span>
-            </div>
-
-        </div>
-
     </div>
-
-</div>
-
 </section>
-
-
-<!-- =======================================================
-     SKILLS
-======================================================= -->
-
-<section id="skills">
-
-<div class="container">
-
-    <div class="section-label">
-        02 — Technical Skills
-    </div>
-
-    <h2 class="section-title">
-        Tools & expertise.
-    </h2>
-
-    <div class="skills-grid">
-
-
-        <div class="skill-card">
-
-            <h3>
-                CFD
-            </h3>
-
-            <p>
-                ANSYS Fluent, ANSYS CFX, OpenFOAM and ICEM CFD, with focus on CFD, compressible flow and turbulence modelling.
-            </p>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <h3>
-                Aeroacoustics
-            </h3>
-
-            <p>
-                Supersonic jet noise, screech tones, shock-cell structures, acoustic pressure fluctuations and active/passive mitigation concepts.
-            </p>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <h3>
-                CAE / FEM
-            </h3>
-
-            <p>
-                Finite Element Analysis, solid mechanics and engineering simulation for design and performance evaluation.
-            </p>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <h3>
-                CAD
-            </h3>
-
-            <p>
-                SolidWorks, CATIA V5 and AutoCAD for mechanical and aerospace design.
-            </p>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <h3>
-                Programming
-            </h3>
-
-            <p>
-                Python, Fortran, MPI, OpenMP and High Performance Computing (HPC).
-            </p>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <h3>
-                Supersonic Jets
-            </h3>
-
-            <p>
-                Nozzles, Shear layer interaction, jet noise, jet mixing.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-
-<!-- =======================================================
-     PROJECTS
-======================================================= -->
-
-<section
-    id="projects"
-    class="projects">
-
-<div class="container">
-
-    <div class="section-label">
-        03 — Featured Projects
-    </div>
-
-    <h2 class="section-title">
-        Selected engineering work.
-    </h2>
-
-    <div class="project-grid">
-
-
-        <div class="project-card">
-
-            <div class="project-number">
-                PROJECT 01
-            </div>
-
-            <h3>
-                Supersonic Jet Aeroacoustics
-            </h3>
-
-            <p>
-                CFD-based aeroacoustic investigation of screech noise generated by under-expanded supersonic jets, including shock-cell structures, acoustic feedback and noise mitigation techniques.
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">
-                    ANSYS Fluent
-                </span>
-
-                <span class="tag">
-                    DES
-                </span>
-
-                <span class="tag">
-                    LES
-                </span>
-
-                <span class="tag">
-                    Aeroacoustics
-                </span>
-
-            </div>
-
-        </div>
-   <div class="project-card">
-
-            <div class="project-number">
-                PROJECT 02
-            </div>
-
-            <h3>
-                Effect of Impeller surface roughness
-            </h3>
-
-            <p>
-                Numerical Analysis of effect of impeller blades surface roughness on the pump performance.
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">
-                    ANSYS CFX
-                </span>
-
-                <span class="tag">
-                    RANS
-                </span>
-
-                <span class="tag">
-                    HPC
-                </span>
-
-                <span class="tag">
-                    3D simulation
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <div class="project-card">
-
-            <div class="project-number">
-                PROJECT 03
-            </div>
-
-            <h3>
-                Variable Geometry Supersonic Inlet
-            </h3>
-
-            <p>
-                CFD-based optimization of a variable-geometry supersonic inlet over a range of Mach numbers, evaluating total-pressure recovery and inlet performance.
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">
-                    CFD
-                </span>
-
-                <span class="tag">
-                    Supersonic Flow
-                </span>
-
-                <span class="tag">
-                    Inlet Design
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <div class="project-card">
-
-            <div class="project-number">
-                PROJECT 04
-            </div>
-
-            <h3>
-                PS-90A-76 Turbofan Performance Analysis
-            </h3>
-
-            <p>
-                Parametric cycle analysis of the PS-90A-76 turbofan by varying Overall Pressure Ratio and Turbine Inlet Temperature, with evaluation of specific thrust, TSFC and thermal efficiency.
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">
-                    Propulsion
-                </span>
-
-                <span class="tag">
-                    Cycle Analysis
-                </span>
-
-                <span class="tag">
-                    Turbofan
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <div class="project-card">
-
-            <div class="project-number">
-                PROJECT 05
-            </div>
-
-            <h3>
-                Dual-Nozzle 3D Printer
-            </h3>
-
-            <p>
-                Designed, fabricated and optimized a dual-nozzle FDM 3D printer for simultaneous model and support-material deposition, improving extrusion synchronization and dimensional accuracy.
-            </p>
-
-            <div class="tags">
-
-                <span class="tag">
-                    Mechanical Design
-                </span>
-
-                <span class="tag">
-                    Additive Manufacturing
-                </span>
-
-                <span class="tag">
-                    Optimization
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
 
 <!-- =======================================================
      EXPERIENCE
 ======================================================= -->
-
 <section id="experience">
+    <div class="container">
+        <div class="section-label">02 — Experience</div>
+        <h2 class="section-title reveal">My engineering journey.</h2>
+        <p class="section-intro reveal">Research, industry and teaching.</p>
 
-<div class="container">
+        <div class="timeline">
 
-    <div class="section-label">
-        04 — Experience
+            <div class="timeline-item reveal">
+                <div class="timeline-head">
+                    <h3>Research Intern</h3>
+                    <span class="date">May 2026 – Jun 2026</span>
+                </div>
+                <div class="company">Liquid Propulsion Systems Centre (LPSC), ISRO</div>
+                <ul>
+                    <li>Performed 3D <strong>ANSYS CFX RANS (SST)</strong> simulations of a <strong>10,000 RPM</strong> liquid-rocket turbopump impeller.</li>
+                    <li>Modelled blade surface roughness up to <strong>Ra = 20 µm</strong> (equivalent sand-grain k<sub>s</sub> = 4Ra); efficiency fell from <strong>71.6 % to 70.2 %</strong> while head was maintained.</li>
+                    <li>Mesh-independence study and comparison against Varley's experimental trends.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-head">
+                    <h3>Teaching Assistant</h3>
+                    <span class="date">IIT Kharagpur</span>
+                </div>
+                <div class="company">Engineering Mechanics &amp; Engineering Drawing</div>
+                <ul>
+                    <li>Assisted under the supervision of Prof. Mrinal Kaushik.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-head">
+                    <h3>Engineer</h3>
+                    <span class="date">Jul 2024 – Jul 2025</span>
+                </div>
+                <div class="company">Atlas Copco Group</div>
+                <ul>
+                    <li>Delivered global aftermarket engineering support to Product Companies in China, France and others through service documentation, root-cause analysis and on-site product training.</li>
+                    <li>Created 3D work instructions and product visualizations using <strong>SAP Visual Enterprise Author</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-head">
+                    <h3>Engineering Intern</h3>
+                    <span class="date">Jan 2024 – Apr 2024</span>
+                </div>
+                <div class="company">Atlas Copco Group (GECIA)</div>
+                <ul>
+                    <li>Automated quality-checklist categorization using <strong>Microsoft Power Automate</strong> and <strong>Power BI</strong>.</li>
+                    <li>Developed an automated service-kit comparison process, improving engineering workflow efficiency.</li>
+                </ul>
+            </div>
+
+        </div>
     </div>
-
-    <h2 class="section-title">
-        My engineering journey.
-    </h2>
-
-    <div class="timeline">
-
-
-        <div class="timeline-item">
-
-            <h3>
-                Research Intern
-            </h3>
-
-            <div class="company">
-                Liquid Propulsion Systems Centre (LPSC), ISRO
-            </div>
-
-            <div class="date">
-                May 2026 – Jun 2026
-            </div>
-
-            <p>
-                Conducted ANSYS CFX simulations investigating the influence of impeller blade surface roughness on centrifugal turbopump performance, including pressure distribution, hydraulic efficiency, head coefficient and flow characteristics.
-            </p>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <h3>
-                Engineer
-            </h3>
-
-            <div class="company">
-                Atlas Copco
-            </div>
-
-            <div class="date">
-                Jul 2024 – Jul 2025
-            </div>
-
-            <p>
-                Delivered global engineering support through service documentation and visualization; developed service kits, 3D work instructions and maintenance procedures using SAP Visual Enterprise Author, and supported root-cause analysis and onsite service activities.
-            </p>
-
-        </div>
-
-
-        <div class="timeline-item">
-
-            <h3>
-                Engineering Intern
-            </h3>
-
-            <div class="company">
-                Atlas Copco Group (GECIA)
-            </div>
-
-            <div class="date">
-                Jan 2024 – Apr 2024
-            </div>
-
-            <p>
-                Automated Quality Checklist categorization using Microsoft Power Automate and Power BI and developed an automated Service Kit Comparison process to improve engineering workflow efficiency.
-            </p>
-
-        </div>
-
-    </div>
-
-</div>
-
 </section>
-
 
 <!-- =======================================================
-     RESEARCH
+     PROJECTS
 ======================================================= -->
+<section id="projects" class="projects">
+    <div class="container">
+        <div class="section-label">03 — Projects</div>
+        <h2 class="section-title reveal">Selected engineering work.</h2>
+        <p class="section-intro reveal">Click any project for methods, key results and figures.</p>
 
-<section id="research">
-
-<div class="container">
-
-    <div class="section-label">
-        05 — Research
-    </div>
-
-    <h2 class="section-title">
-        Areas I'm exploring.
-    </h2>
-
-    <div class="research-box">
-
-        <p>
-            My research interests are centered on computational aerospace engineering and the application of CFD and numerical methods to complex flow, propulsion and turbomachinery problems.
-        </p>
-
-        <div class="research-list">
-
-            <div>
-                Computational Fluid Dynamics
-            </div>
-
-            <div>
-                Aeroacoustics
-            </div>
-
-            <div>
-                Compressible Flows
-            </div>
-
-            <div>
-                Propulsion Systems
-            </div>
-
-            <div>
-                Turbomachinery
-            </div>
-
-            <div>
-                Aircraft Design
-            </div>
-
-            <div>
-                High Performance Computing
-            </div>
-
-            <div>
-                Numerical Methods & Aerodynamics
-            </div>
-
+        <div class="filters" role="tablist">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="cfd">CFD</button>
+            <button class="filter" data-filter="acoustics">Aeroacoustics</button>
+            <button class="filter" data-filter="propulsion">Propulsion &amp; Turbomachinery</button>
+            <button class="filter" data-filter="hpc">HPC &amp; Code</button>
+            <button class="filter" data-filter="design">Design &amp; FEA</button>
         </div>
 
+        <div class="project-grid">
+
+            <!-- ============ 1. TWIN JETS (THESIS) ============ -->
+            <article class="project-card reveal" data-cat="cfd acoustics hpc" tabindex="0" role="button">
+                <div class="thumb">
+                    <svg viewBox="0 0 840 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="jetA" x1="0" x2="1">
+                                <stop offset="0" stop-color="#8bd8ff" stop-opacity="0.95"/>
+                                <stop offset="1" stop-color="#55b8ff" stop-opacity="0"/>
+                            </linearGradient>
+                            <radialGradient id="glowA" cx="0.2" cy="0.5" r="0.8">
+                                <stop offset="0" stop-color="#123a5e"/>
+                                <stop offset="1" stop-color="#050d18"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="840" height="360" fill="url(#glowA)"/>
+                        <g fill="none" stroke="#55b8ff" stroke-opacity="0.18">
+                            <circle cx="140" cy="180" r="120"/>
+                            <circle cx="140" cy="180" r="190"/>
+                            <circle cx="140" cy="180" r="260"/>
+                            <circle cx="140" cy="180" r="330"/>
+                            <circle cx="140" cy="180" r="400"/>
+                        </g>
+                        <path d="M40 115 L130 125 L130 160 L40 165 Z" fill="#1f3d5c" stroke="#8bd8ff" stroke-opacity="0.5"/>
+                        <path d="M40 195 L130 200 L130 235 L40 245 Z" fill="#1f3d5c" stroke="#8bd8ff" stroke-opacity="0.5"/>
+                        <path d="M130 125 Q480 110 840 90 L840 190 Q480 170 130 160 Z" fill="url(#jetA)" opacity="0.55"/>
+                        <path d="M130 200 Q480 190 840 170 L840 270 Q480 250 130 235 Z" fill="url(#jetA)" opacity="0.55"/>
+                        <g stroke="#e6f6ff" stroke-width="1.6" fill="none" opacity="0.75">
+                            <path d="M130 125 L175 142 L130 160 M175 142 L220 125 L265 142 L220 160 L175 142 M265 142 L310 126 L355 142 L310 158 L265 142 M355 142 L398 128 L440 142 L398 156 Z"/>
+                            <path d="M130 200 L175 217 L130 235 M175 217 L220 200 L265 217 L220 235 L175 217 M265 217 L310 201 L355 217 L310 233 L265 217 M355 217 L398 203 L440 217 L398 231 Z"/>
+                        </g>
+                        <text x="790" y="335" text-anchor="end" fill="#9eafc2" font-family="Inter, Arial" font-size="15" letter-spacing="3">TWIN SUPERSONIC JETS · SHOCK CELLS · FW-H</text>
+                    </svg>
+                    <span class="badge live">M.Tech thesis · ongoing</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">Jul 2026 – Present · IIT Kharagpur</div>
+                    <h3>Aeroacoustics of Closely Spaced Supersonic Twin Jets</h3>
+                    <p>
+                        3D WALE-LES of a twin-plume supersonic exhaust in ANSYS Fluent with a permeable FW-H surface
+                        for far-field noise — 2.2 M-cell polyhedral mesh, 120 MPI ranks on PARAM Shakti with a
+                        Slurm checkpoint/restart workflow.
+                    </p>
+                    <span class="highlight">2.2 M cells · 9,950 time steps · 7 far-field receivers</span>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">WALE-LES</span>
+                        <span class="tag">FW-H</span>
+                        <span class="tag">Slurm / HPC</span>
+                        <span class="tag">FFT / SPL</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">M.Tech Thesis · Jul 2026 – Present</div>
+                    <h3>Aeroacoustics of Closely Spaced Supersonic Twin Jets</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>2.2 M</strong><span>polyhedral cells</span></div>
+                        <div class="kpi"><strong>120</strong><span>MPI ranks (PARAM Shakti)</span></div>
+                        <div class="kpi"><strong>9,950</strong><span>LES time steps</span></div>
+                        <div class="kpi"><strong>7</strong><span>far-field receivers</span></div>
+                    </div>
+                    <h4>What I did</h4>
+                    <ul>
+                        <li>Built a <strong>2.2-million-cell polyhedral mesh</strong> and ran 3D <strong>WALE-LES</strong> in ANSYS Fluent for 9,950 time steps on <strong>120 MPI ranks</strong>, using a Slurm checkpoint/restart workflow on the PARAM Shakti supercomputer.</li>
+                        <li>Verified the <strong>permeable FW-H</strong> workflow first on a 2D axisymmetric benchmark before applying it to the 3D case.</li>
+                        <li>Quantified a <strong>5.8–12.0 dB start-up bias</strong> in overall sound pressure level across seven receivers in the 3D twin-plume baseline — i.e. how much the initial transient contaminates the acoustic statistics.</li>
+                        <li>Spectra show a broad <strong>4–6 kHz</strong> feature but no discrete screech tone at the current resolution; a higher-resolution follow-up is planned.</li>
+                    </ul>
+                    <h4>Why it matters</h4>
+                    <p>
+                        Closely spaced twin nozzles (as on twin-engine fighters) can couple acoustically, amplifying screech
+                        and causing structural fatigue. Resolving the shock-cell / shear-layer interaction is the first
+                        step toward evaluating noise-mitigation concepts.
+                    </p>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">WALE-LES</span>
+                        <span class="tag">Permeable FW-H</span>
+                        <span class="tag">Polyhedral meshing</span>
+                        <span class="tag">Slurm</span>
+                        <span class="tag">Python post-processing</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 2. LPSC TURBOPUMP ============ -->
+            <article class="project-card reveal" data-cat="cfd propulsion" tabindex="0" role="button">
+                <div class="thumb light">
+                    <img src="assets/img/turbopump-efficiency.jpg" alt="Impeller efficiency versus surface roughness" loading="lazy">
+                    <span class="badge">ISRO · LPSC</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">May – Jul 2026 · Research internship</div>
+                    <h3>Turbopump Impeller Surface Roughness</h3>
+                    <p>3D CFX RANS study of a 10,000 RPM liquid-rocket turbopump impeller: how additive-manufacturing roughness changes head and efficiency.</p>
+                    <span class="highlight">Efficiency 71.6 % → 70.2 % at Ra = 20 µm</span>
+                    <div class="tags">
+                        <span class="tag">ANSYS CFX</span>
+                        <span class="tag">SST k-ω</span>
+                        <span class="tag">Turbomachinery</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">ISRO – Liquid Propulsion Systems Centre · May – Jul 2026</div>
+                    <h3>Numerical Analysis of Impeller Blade Surface Roughness on Pump Performance</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>10,000</strong><span>RPM impeller</span></div>
+                        <div class="kpi"><strong>0–20 µm</strong><span>Ra range studied</span></div>
+                        <div class="kpi"><strong>≈ 1.4 pts</strong><span>efficiency loss (71.6 → 70.2 %)</span></div>
+                        <div class="kpi"><strong>≈ const.</strong><span>head rise (~411.5–411.9 m)</span></div>
+                    </div>
+                    <h4>Approach</h4>
+                    <ul>
+                        <li>Fluid domain built in ANSYS DesignModeler; steady 3D RANS in <strong>ANSYS CFX</strong> with the <strong>SST</strong> turbulence model.</li>
+                        <li>Roughness applied as equivalent sand-grain roughness, \(k_s = 4R_a\), from hydraulically smooth to fully rough regimes.</li>
+                        <li>Grid-independence study on head before running the roughness sweep.</li>
+                    </ul>
+                    <h4>Findings</h4>
+                    <ul>
+                        <li>Head is maintained or slightly increased with roughness (enhanced shroud pumping action).</li>
+                        <li>Shaft torque rises with skin friction, so <strong>efficiency drops by about 1.4 percentage points</strong> (71.6 % → 70.2 %) — consistent with Varley's experiments.</li>
+                        <li>Gives manufacturing guidance for AM-built, centimetre-scale rocket turbopump impellers.</li>
+                    </ul>
+                    <h4>Figures</h4>
+                    <div class="gallery">
+                        <figure><img src="assets/img/turbopump-efficiency.jpg" alt="Efficiency vs roughness" loading="lazy"><figcaption>Efficiency vs roughness</figcaption></figure>
+                        <figure><img src="assets/img/turbopump-head.jpg" alt="Head vs roughness" loading="lazy"><figcaption>Head vs roughness</figcaption></figure>
+                        <figure class="wide"><img src="assets/img/turbopump-grid.jpg" alt="Grid independence study" loading="lazy"><figcaption>Grid-independence study (head vs number of elements)</figcaption></figure>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">ANSYS CFX</span>
+                        <span class="tag">DesignModeler</span>
+                        <span class="tag">SST</span>
+                        <span class="tag">Centrifugal pumps</span>
+                        <span class="tag">Liquid rocket propulsion</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 3. SUPERSONIC INLET ============ -->
+            <article class="project-card reveal" data-cat="cfd propulsion" tabindex="0" role="button">
+                <div class="thumb">
+                    <img src="assets/img/inlet-mach.jpg" alt="Supersonic inlet flow-field contour" loading="lazy">
+                    <span class="badge">Course project</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">Aug – Dec 2025 · IIT Kharagpur</div>
+                    <h3>Variable-Geometry Supersonic Inlet</h3>
+                    <p>Fluent k-ω SST study of a Mach 2.2 mixed-compression inlet operated at Mach 3, recovering performance with cowl-lip deflection.</p>
+                    <span class="highlight">Total-pressure recovery 88 % (M 2.2) · 81 % (M 3.0)</span>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">Shock waves</span>
+                        <span class="tag">Inlet design</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">Group project · Aug – Dec 2025</div>
+                    <h3>CFD-Driven Analysis of a Supersonic Inlet Using Variable Geometry</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>88 %</strong><span>TPR at design Mach 2.2</span></div>
+                        <div class="kpi"><strong>81 %</strong><span>TPR at Mach 3.0 (variable cowl)</span></div>
+                        <div class="kpi"><strong>5–16°</strong><span>cowl-lip deflections studied</span></div>
+                        <div class="kpi"><strong>~172 k</strong><span>structured cells</span></div>
+                    </div>
+                    <h4>Problem</h4>
+                    <p>
+                        A fixed-geometry inlet designed for Mach 2.2 suffers shock misalignment, flow spillage and high
+                        internal Mach numbers at Mach 3. Can a deflecting cowl lip extend the operating envelope?
+                    </p>
+                    <h4>Approach</h4>
+                    <ul>
+                        <li>Parametric 2D geometry with adjustable cowl-lip angle; structured mesh (~172 k cells, bias factor 5).</li>
+                        <li>Density-based <strong>ANSYS Fluent</strong> solver with <strong>k-ω SST</strong>; pressure far-field at 26.5 kPa.</li>
+                        <li>Swept upward cowl-lip deflections from 5° to 16° at Mach 3 and tracked shock structure, exit Mach and total-pressure recovery.</li>
+                    </ul>
+                    <h4>Result</h4>
+                    <p>Design point: TPR 88 %, exit Mach 1.88. With variable geometry at Mach 3: TPR 81 %, exit Mach 2.7 with stabilized shock positioning.</p>
+                    <h4>Figures</h4>
+                    <div class="gallery">
+                        <figure class="dark"><img src="assets/img/inlet-mach.jpg" alt="Inlet flow-field contour showing shock structure" loading="lazy"><figcaption>Shock structure inside the inlet</figcaption></figure>
+                        <figure class="dark"><img src="assets/img/inlet-contour.jpg" alt="Static pressure contour" loading="lazy"><figcaption>Static-pressure contour</figcaption></figure>
+                        <figure class="dark"><img src="assets/img/inlet-mach-m3.jpg" alt="Inlet flow-field contour" loading="lazy"><figcaption>Flow field with deflected cowl lip</figcaption></figure>
+                        <figure class="dark"><img src="assets/img/inlet-mesh.jpg" alt="Structured mesh" loading="lazy"><figcaption>Structured mesh</figcaption></figure>
+                        <figure class="wide"><img src="assets/img/inlet-geometry.jpg" alt="Inlet geometry" loading="lazy"><figcaption>Inlet geometry (mm)</figcaption></figure>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">k-ω SST</span>
+                        <span class="tag">Compressible flow</span>
+                        <span class="tag">Parametric study</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 4. PS-90A TURBOFAN ============ -->
+            <article class="project-card reveal" data-cat="propulsion" tabindex="0" role="button">
+                <div class="thumb light">
+                    <img src="assets/img/turbofan-schematic.jpg" alt="Two-spool turbofan schematic" loading="lazy">
+                    <span class="badge">Course project</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">Aug – Dec 2025 · IIT Kharagpur</div>
+                    <h3>PS-90A-76 Turbofan Cycle Analysis</h3>
+                    <p>GasTurb take-off and cruise cycle analysis of the IL-76MD-90A's high-bypass turbofan, with OPR / TIT / BPR parametric studies.</p>
+                    <span class="highlight">Mixed vs unmixed vs unducted-fan comparison</span>
+                    <div class="tags">
+                        <span class="tag">GasTurb</span>
+                        <span class="tag">Cycle analysis</span>
+                        <span class="tag">Turbofan</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">Group project · Aug – Dec 2025</div>
+                    <h3>Gas-Turbine Cycle Analysis of the PS-90A-76 Engine</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>156.9 kN</strong><span>max thrust</span></div>
+                        <div class="kpi"><strong>31.1 : 1</strong><span>overall pressure ratio</span></div>
+                        <div class="kpi"><strong>4.4 : 1</strong><span>bypass ratio</span></div>
+                        <div class="kpi"><strong>M 0.8</strong><span>cruise</span></div>
+                    </div>
+                    <h4>Approach</h4>
+                    <ul>
+                        <li>Built the two-spool, high-bypass engine model in <strong>GasTurb</strong> (3-stage LPC, 13-stage HPC, 2-stage HPT, 4-stage LPT).</li>
+                        <li>Ran take-off and cruise design points, evaluating thrust, SFC and component performance.</li>
+                        <li>Parametric carpet plots varying HPC pressure ratio, burner exit temperature and design bypass ratio.</li>
+                        <li>Compared <strong>mixed, unmixed and unducted-fan</strong> configurations for propulsive performance.</li>
+                    </ul>
+                    <h4>Figures</h4>
+                    <div class="gallery">
+                        <figure class="wide"><img src="assets/img/turbofan-schematic.jpg" alt="Turbofan schematic" loading="lazy"><figcaption>Engine layout (GasTurb)</figcaption></figure>
+                        <figure><img src="assets/img/turbofan-carpet.jpg" alt="Specific thrust carpet plot" loading="lazy"><figcaption>Specific thrust vs BPR and burner exit temperature</figcaption></figure>
+                        <figure><img src="assets/img/turbofan-sfc.jpg" alt="SFC carpet plot" loading="lazy"><figcaption>SFC vs BPR and burner exit temperature</figcaption></figure>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">GasTurb</span>
+                        <span class="tag">Brayton cycle</span>
+                        <span class="tag">Propulsion</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 5. MPI MD ============ -->
+            <article class="project-card reveal" data-cat="hpc" tabindex="0" role="button">
+                <div class="thumb">
+                    <img src="assets/img/mpi-speedup.jpg" alt="MPI wall time and speed-up chart" loading="lazy" style="object-fit:contain">
+                    <span class="badge">Course project</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">Apr – May 2026 · IIT Kharagpur</div>
+                    <h3>MPI Parallelization of a Molecular Dynamics Code</h3>
+                    <p>Parallelized an O(N²) Lennard-Jones MD code in Fortran 90 using cyclic force decomposition with MPI_Reduce / MPI_Bcast.</p>
+                    <span class="highlight">12,800 atoms: 587 s → 180 s on 4 ranks (3.25×)</span>
+                    <div class="tags">
+                        <span class="tag">Fortran 90</span>
+                        <span class="tag">MPI</span>
+                        <span class="tag">HPC</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">Group project · Apr – May 2026</div>
+                    <h3>MPI Parallelization of a Molecular Dynamics Code</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>3.25×</strong><span>speed-up, 4 ranks, N = 12,800</span></div>
+                        <div class="kpi"><strong>587 → 180 s</strong><span>wall time</span></div>
+                        <div class="kpi"><strong>O(N²)</strong><span>brute-force LJ forces</span></div>
+                    </div>
+                    <h4>Approach</h4>
+                    <ul>
+                        <li>Atom-based <strong>cyclic force decomposition</strong>: each rank handles atoms \(i = 1+\text{id},\ 1+\text{id}+n_p,\dots\)</li>
+                        <li>Partial forces and potential energy combined with <strong>MPI_Reduce</strong>, then redistributed with <strong>MPI_Bcast</strong> so all ranks stay consistent.</li>
+                        <li>Parallelized force, integration, temperature and initialization routines; benchmarked N = 1,600 / 5,400 / 12,800.</li>
+                    </ul>
+                    <h4>Results</h4>
+                    <ul>
+                        <li>Wall time falls with rank count; gains are largest for the biggest system.</li>
+                        <li>Parallel efficiency drops slightly with ranks due to Reduce/Bcast communication overhead.</li>
+                    </ul>
+                    <div class="gallery">
+                        <figure class="wide dark"><img src="assets/img/mpi-speedup.jpg" alt="MPI wall time and speed-up" loading="lazy"><figcaption>Wall time and speed-up vs MPI ranks (data from project report)</figcaption></figure>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Fortran 90</span>
+                        <span class="tag">MPI</span>
+                        <span class="tag">Parallel computing</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 6. HIGH-SPEED TRAIN ============ -->
+            <article class="project-card reveal" data-cat="cfd" tabindex="0" role="button">
+                <div class="thumb light">
+                    <img src="assets/img/train-contours.jpg" alt="Pressure contours around high-speed train nose" loading="lazy">
+                    <span class="badge">Course project</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">2025–26 · Industrial Aerodynamics</div>
+                    <h3>High-Speed Train Nose Aerodynamics</h3>
+                    <p>Fluent drag study of Shinkansen N700S, Shanghai Maglev and KTX-Eum, plus a nose-length parametric study.</p>
+                    <span class="highlight">~4 % drag reduction with longer nose</span>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">Poly-Hexcore</span>
+                        <span class="tag">External aero</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">Group project · Industrial Aerodynamics</div>
+                    <h3>Drag Coefficient of High-Speed Trains with Different Head Lengths</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>3</strong><span>train geometries compared</span></div>
+                        <div class="kpi"><strong>50–100 m/s</strong><span>speeds tested</span></div>
+                        <div class="kpi"><strong>−3.97 %</strong><span>drag, 4 m → 16 m nose</span></div>
+                    </div>
+                    <h4>Approach</h4>
+                    <ul>
+                        <li>ANSYS Fluent with Poly-Hexcore mesh and <strong>k-ω SST</strong>; mesh study selected the medium mesh for accuracy vs cost.</li>
+                        <li>Compared C<sub>d</sub> of Shinkansen N700S, Shanghai Maglev TR-08 and KTX-Eum at 50, 75 and 100 m/s.</li>
+                        <li>Parametric study of nose length (4–16 m) using ANSYS Workbench parameter sets.</li>
+                    </ul>
+                    <h4>Findings</h4>
+                    <ul>
+                        <li>Shinkansen N700S had the lowest C<sub>d</sub>; pressure drag dominated at the nose and underbody.</li>
+                        <li>Drag force scaled with V² for all models; longer nose reduced drag from 6,239 N to 5,992 N (≈ 4 %).</li>
+                    </ul>
+                    <div class="gallery">
+                        <figure><img src="assets/img/train-contours.jpg" alt="Pressure contours" loading="lazy"><figcaption>Pressure field for different nose lengths</figcaption></figure>
+                        <figure><img src="assets/img/train-drag-nose.jpg" alt="Drag vs nose length" loading="lazy"><figcaption>Drag force vs nose length</figcaption></figure>
+                        <figure class="wide"><img src="assets/img/train-pressure.jpg" alt="Static pressure around train" loading="lazy"><figcaption>Static-pressure distribution</figcaption></figure>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">Workbench parameters</span>
+                        <span class="tag">k-ω SST</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 7. 2D AXISYMMETRIC SCREECH ============ -->
+            <article class="project-card reveal" data-cat="cfd acoustics" tabindex="0" role="button">
+                <div class="thumb">
+                    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <rect width="640" height="360" fill="#06111f"/>
+                        <g stroke="#55b8ff" stroke-opacity="0.15" fill="none">
+                            <path d="M0 300 H640 M0 240 H640 M0 180 H640 M0 120 H640 M0 60 H640"/>
+                        </g>
+                        <polyline fill="none" stroke="#8bd8ff" stroke-width="2"
+                                  points="20,300 60,290 100,285 140,270 170,262 190,250 205,90 220,250 250,262 290,270 330,268 360,240 372,180 384,245 420,272 470,280 520,288 570,292 620,296"/>
+                        <circle cx="205" cy="90" r="6" fill="#f5a524"/>
+                        <text x="218" y="88" fill="#f5a524" font-family="Inter, Arial" font-size="16">screech tone</text>
+                        <text x="620" y="340" text-anchor="end" fill="#9eafc2" font-family="Inter, Arial" font-size="13" letter-spacing="3">FFT · MICROPHONE SPECTRUM</text>
+                    </svg>
+                    <span class="badge">Benchmark</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">Jul – Aug 2026 · IIT Kharagpur</div>
+                    <h3>2D Axisymmetric Supersonic Jet Screech</h3>
+                    <p>Mach 1.2 jet from a 25.4 mm nozzle with realizable k-ε; pressure probes and FFT to identify the screech tone.</p>
+                    <span class="highlight">Screech tone captured via FFT</span>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">Aeroacoustics</span>
+                        <span class="tag">FFT</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">Benchmark study · Jul – Aug 2026</div>
+                    <h3>2D Axisymmetric Supersonic Jet Aeroacoustic Simulation</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>M 1.2</strong><span>jet Mach number</span></div>
+                        <div class="kpi"><strong>25.4 mm</strong><span>nozzle diameter</span></div>
+                        <div class="kpi"><strong>2</strong><span>near-field microphones</span></div>
+                    </div>
+                    <h4>Approach</h4>
+                    <ul>
+                        <li>Axisymmetric unsteady simulation with <strong>realizable k-ε</strong> and enhanced wall treatment.</li>
+                        <li>Recorded pressure fluctuations at two microphone locations and computed spectra with <strong>FFT</strong>.</li>
+                        <li>Identified the screech tone; this case also served as the benchmark for validating the permeable FW-H workflow used in my thesis.</li>
+                    </ul>
+                    <p style="margin-top:14px;font-size:13px">Thumbnail is an illustrative graphic, not simulation output.</p>
+                    <div class="tags">
+                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">Realizable k-ε</span>
+                        <span class="tag">FFT</span>
+                        <span class="tag">Screech</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 8. DUAL-NOZZLE 3D PRINTER ============ -->
+            <article class="project-card reveal" data-cat="design" tabindex="0" role="button">
+                <div class="thumb">
+                    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <rect width="640" height="360" fill="#071422"/>
+                        <g stroke="#55b8ff" stroke-width="3" fill="none" stroke-opacity="0.7">
+                            <rect x="170" y="50" width="300" height="250" rx="6"/>
+                            <line x1="170" y1="120" x2="470" y2="120"/>
+                        </g>
+                        <rect x="270" y="105" width="100" height="40" rx="5" fill="#1f3d5c" stroke="#8bd8ff"/>
+                        <path d="M292 145 L300 168 L308 145 Z M332 145 L340 168 L348 145 Z" fill="#f5a524"/>
+                        <g fill="#8bd8ff" fill-opacity="0.8">
+                            <rect x="250" y="250" width="140" height="10"/>
+                            <rect x="262" y="240" width="116" height="10"/>
+                            <rect x="274" y="230" width="92" height="10"/>
+                        </g>
+                        <g fill="#f5a524" fill-opacity="0.55">
+                            <rect x="250" y="230" width="20" height="20"/>
+                            <rect x="370" y="230" width="20" height="20"/>
+                        </g>
+                        <rect x="210" y="262" width="220" height="10" fill="#3a5a7a"/>
+                        <text x="620" y="340" text-anchor="end" fill="#9eafc2" font-family="Inter, Arial" font-size="13" letter-spacing="3">MODEL + SUPPORT EXTRUSION</text>
+                    </svg>
+                    <span class="badge">B.Tech thesis</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">May 2023 – May 2024 · WCE Sangli</div>
+                    <h3>Dual-Nozzle FDM 3D Printer</h3>
+                    <p>Designed, built and tuned a dual-nozzle printer for simultaneous model and support deposition, including Marlin firmware configuration.</p>
+                    <span class="highlight">Design → fabrication → firmware → testing</span>
+                    <div class="tags">
+                        <span class="tag">Mechanical design</span>
+                        <span class="tag">Marlin</span>
+                        <span class="tag">Additive mfg.</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">B.Tech Thesis · May 2023 – May 2024</div>
+                    <h3>Development, Testing and Optimization of a Dual-Nozzle 3D Printer</h3>
+                    <h4>What I did</h4>
+                    <ul>
+                        <li>Designed and fabricated a <strong>dual-nozzle FDM 3D printer</strong> for simultaneous deposition of model and support materials.</li>
+                        <li>Optimized <strong>extrusion synchronization</strong> between the two nozzles.</li>
+                        <li>Configured and programmed open-source <strong>Marlin firmware</strong> for the custom hardware to improve print performance and dimensional accuracy.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">SOLIDWORKS</span>
+                        <span class="tag">Fabrication</span>
+                        <span class="tag">Marlin firmware</span>
+                        <span class="tag">Additive manufacturing</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ============ 9. BAJA ROLL CAGE ============ -->
+            <article class="project-card reveal" data-cat="design" tabindex="0" role="button">
+                <div class="thumb">
+                    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <rect width="640" height="360" fill="#071422"/>
+                        <g stroke="#8bd8ff" stroke-width="4" fill="none" stroke-linejoin="round" stroke-opacity="0.85">
+                            <path d="M140 260 L230 110 L400 95 L480 170 L520 260 Z"/>
+                            <path d="M230 110 L260 260 M400 95 L380 260 M300 103 L320 260"/>
+                            <path d="M140 260 L520 260"/>
+                            <path d="M190 185 L450 135"/>
+                        </g>
+                        <g stroke="#f5a524" stroke-width="4" fill="none">
+                            <path d="M230 110 L400 95" stroke-opacity="0.9"/>
+                        </g>
+                        <circle cx="200" cy="285" r="34" fill="none" stroke="#3a5a7a" stroke-width="10"/>
+                        <circle cx="470" cy="285" r="34" fill="none" stroke="#3a5a7a" stroke-width="10"/>
+                        <text x="620" y="340" text-anchor="end" fill="#9eafc2" font-family="Inter, Arial" font-size="13" letter-spacing="3">STATIC + CRASH FEA</text>
+                    </svg>
+                    <span class="badge">BAJA SAEINDIA</span>
+                </div>
+                <div class="project-body">
+                    <div class="project-meta">2022 · WCE Sangli</div>
+                    <h3>BAJA ATV Roll Cage Design &amp; Analysis</h3>
+                    <p>Designed the ATV roll cage and evaluated strength and deformation with static structural and dynamic crash simulations.</p>
+                    <span class="highlight">Competed in Virtual Round (Phase II)</span>
+                    <div class="tags">
+                        <span class="tag">FEA</span>
+                        <span class="tag">Crash analysis</span>
+                        <span class="tag">CAD</span>
+                    </div>
+                    <span class="more">View details →</span>
+                </div>
+                <div class="project-details">
+                    <div class="project-meta">BAJA SAEINDIA 2022 · Walchand College of Engineering</div>
+                    <h3>BAJA ATV Roll Cage Design and Analysis</h3>
+                    <ul style="margin-top:18px">
+                        <li>Designed the roll cage for an all-terrain vehicle to BAJA SAEINDIA rules.</li>
+                        <li>Performed <strong>static structural</strong> and <strong>dynamic crash</strong> simulations (front, side, rear impact) to evaluate stresses and deformation.</li>
+                        <li>Represented Walchand College of Engineering, Sangli in the <strong>Virtual Round (Phase II)</strong>.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">Roll cage design</span>
+                        <span class="tag">FEA</span>
+                        <span class="tag">Crash simulation</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
     </div>
-
-</div>
-
 </section>
 
+<!-- =======================================================
+     SKILLS
+======================================================= -->
+<section id="skills">
+    <div class="container">
+        <div class="section-label">04 — Technical Skills</div>
+        <h2 class="section-title reveal">Tools &amp; expertise.</h2>
+        <p class="section-intro reveal">What I use day to day, grouped by discipline.</p>
+
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <h3>CFD &amp; Simulation</h3>
+                <div class="chips">
+                    <span class="chip">ANSYS Fluent</span>
+                    <span class="chip">ANSYS CFX</span>
+                    <span class="chip">OpenFOAM</span>
+                    <span class="chip">ICEM CFD</span>
+                    <span class="chip">RANS</span>
+                    <span class="chip">WALE-LES</span>
+                    <span class="chip">DES</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <h3>Aeroacoustics</h3>
+                <div class="chips">
+                    <span class="chip">FW-H analogy</span>
+                    <span class="chip">Jet screech</span>
+                    <span class="chip">Shock-cell noise</span>
+                    <span class="chip">FFT / PSD</span>
+                    <span class="chip">OASPL</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <h3>Propulsion &amp; Turbomachinery</h3>
+                <div class="chips">
+                    <span class="chip">GasTurb</span>
+                    <span class="chip">Cycle analysis</span>
+                    <span class="chip">Turbopumps</span>
+                    <span class="chip">Supersonic inlets</span>
+                    <span class="chip">Nozzles</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <h3>Programming &amp; HPC</h3>
+                <div class="chips">
+                    <span class="chip">Python</span>
+                    <span class="chip">Fortran 90</span>
+                    <span class="chip">MPI</span>
+                    <span class="chip">OpenMP</span>
+                    <span class="chip">Slurm</span>
+                    <span class="chip">Linux clusters</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <h3>CAD &amp; FEA</h3>
+                <div class="chips">
+                    <span class="chip">SOLIDWORKS (CSWA)</span>
+                    <span class="chip">CATIA V5</span>
+                    <span class="chip">Autodesk Inventor</span>
+                    <span class="chip">AutoCAD</span>
+                    <span class="chip">ANSYS Mechanical</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <h3>Industry Tools</h3>
+                <div class="chips">
+                    <span class="chip">SAP Visual Enterprise Author</span>
+                    <span class="chip">Power Automate</span>
+                    <span class="chip">Power BI</span>
+                    <span class="chip">Root-cause analysis</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =======================================================
+     EDUCATION
+======================================================= -->
+<section id="education">
+    <div class="container">
+        <div class="section-label">05 — Education</div>
+        <h2 class="section-title reveal">Academic background.</h2>
+        <p class="section-intro reveal">Mechanical engineering foundations, aerospace specialization.</p>
+
+        <div class="edu-grid">
+            <div class="card edu-card reveal">
+                <div class="year">2025 – 2027</div>
+                <h3>M.Tech, Aerospace Engineering</h3>
+                <div class="school">Indian Institute of Technology (IIT) Kharagpur</div>
+                <span class="grade">CGPA 8.96 / 10</span>
+            </div>
+            <div class="card edu-card reveal">
+                <div class="year">2020 – 2024</div>
+                <h3>B.Tech, Mechanical Engineering</h3>
+                <div class="school">Walchand College of Engineering, Sangli</div>
+                <span class="grade">CGPA 8.93 / 10</span>
+            </div>
+        </div>
+
+        <div class="extras">
+            <div class="card reveal">
+                <h3>Coursework</h3>
+                <ul>
+                    <li>Aerodynamics &amp; Industrial Aerodynamics</li>
+                    <li>Propulsion &amp; Turbomachinery</li>
+                    <li>Computational Fluid Dynamics</li>
+                    <li>Flight Mechanics</li>
+                    <li>FEA &amp; Aircraft Structures</li>
+                    <li>High-Performance Computing</li>
+                </ul>
+            </div>
+            <div class="card reveal">
+                <h3>Certifications</h3>
+                <ul>
+                    <li>Certified SOLIDWORKS Associate — Mechanical Design</li>
+                    <li>Certified SOLIDWORKS Associate — Additive Manufacturing</li>
+                    <li>ISRO LPSC internship completion</li>
+                </ul>
+            </div>
+            <div class="card reveal">
+                <h3>Research Interests</h3>
+                <ul>
+                    <li>Supersonic jet noise &amp; mitigation</li>
+                    <li>Compressible &amp; turbulent flows</li>
+                    <li>Gas-turbine aerothermal design</li>
+                    <li>Rocket turbopumps</li>
+                    <li>Scale-resolving simulation on HPC</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =======================================================
+     RESUME
+======================================================= -->
+<section id="resume" class="projects">
+    <div class="container">
+        <div class="section-label">06 — Resume</div>
+        <h2 class="section-title reveal">My resume.</h2>
+
+        <div class="resume-wrap">
+            <div class="reveal">
+                <p class="section-intro" style="margin-bottom:0">
+                    A one-page summary of my education, experience, projects and skills.
+                    View it here or download the PDF.
+                </p>
+                <ul class="resume-points">
+                    <li>M.Tech Aerospace, IIT Kharagpur — CGPA 8.96</li>
+                    <li>Research Intern, ISRO LPSC — turbopump CFD</li>
+                    <li>Engineer, Atlas Copco — 1 year</li>
+                    <li>LES aeroacoustics thesis on PARAM Shakti</li>
+                    <li>Fluent · CFX · OpenFOAM · GasTurb · MPI · SOLIDWORKS</li>
+                </ul>
+                <div class="resume-actions">
+                    <a href="assets/Rohan_Salunkhe_Resume.pdf" class="btn btn-primary" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+                        Download PDF
+                    </a>
+                    <a href="assets/Rohan_Salunkhe_Resume.pdf" class="btn btn-outline" target="_blank" rel="noopener">
+                        Open in new tab
+                    </a>
+                </div>
+            </div>
+
+            <div class="resume-frame reveal">
+                <object data="assets/Rohan_Salunkhe_Resume.pdf#view=FitH&amp;toolbar=0" type="application/pdf" aria-label="Rohan Salunkhe resume">
+                    <div class="resume-fallback">
+                        <p>Your browser can't display the PDF inline.</p>
+                        <p style="margin-top:14px">
+                            <a class="btn btn-primary" href="assets/Rohan_Salunkhe_Resume.pdf" target="_blank" rel="noopener">Open resume</a>
+                        </p>
+                    </div>
+                </object>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- =======================================================
      CONTACT
 ======================================================= -->
+<section id="contact" class="contact">
+    <div class="container">
+        <div class="section-label">07 — Contact</div>
+        <h2 class="section-title reveal">Let's connect.</h2>
+        <p class="section-intro reveal">
+            I'm open to roles and collaborations in CFD, aeroacoustics, propulsion, turbomachinery and
+            computational research. The fastest way to reach me is email or LinkedIn.
+        </p>
 
-<section
-    id="contact"
-    class="contact">
-
-<div class="container">
-
-    <div class="section-label">
-        06 — Contact
+        <div class="socials reveal">
+            <a href="mailto:salunkherohan2002@gmail.com?subject=Professional%20Enquiry%20-%20Rohan%20Salunkhe&amp;body=Hello%20Rohan%2C%0A%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you.%0A%0ARegards%2C"
+               class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                Email Me
+            </a>
+            <a href="https://www.linkedin.com/in/aerohan/" target="_blank" rel="noopener" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.84-2.2 3.8-2.2 4.05 0 4.8 2.67 4.8 6.14V24h-4v-8.5c0-2.03-.04-4.64-2.83-4.64-2.83 0-3.26 2.2-3.26 4.5V24h-4V8z"/></svg>
+                LinkedIn
+            </a>
+            <a href="https://www.fiverr.com/users/aero_han/portfolio" target="_blank" rel="noopener" class="btn btn-outline">
+                Fiverr
+            </a>
+            <a href="assets/Rohan_Salunkhe_Resume.pdf" class="btn btn-outline" download>
+                Resume (PDF)
+            </a>
+        </div>
     </div>
-
-    <h2 class="section-title">
-        Let's connect.
-    </h2>
-
-    <p>
-        I am open to opportunities and collaborations in aerospace engineering, CFD, aeroacoustics, propulsion, turbomachinery and computational research.
-    </p>
-
-    <div class="socials">
-
-        <a
-            href="https://www.fiverr.com/users/aero_han/portfolio"
-            target="_blank"
-            class="btn btn-outline">
-
-           Fiverr
-
-        </a>
-
-        <a
-            href="https://www.linkedin.com/in/aerohan/"
-            target="_blank"
-            class="btn btn-outline">
-
-            LinkedIn
-
-        </a>
-
-        <a
-            href="mailto:salunkherohan2002@gmail.com?subject=Professional%20Enquiry%20-%20Rohan%20Salunkhe&body=Hello%20Rohan%2C%0A%0AI%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you.%0A%0ARegards%2C"
-            class="btn btn-primary">
-
-            Email Me
-
-        </a>
-
-    </div>
-
-</div>
-
 </section>
 
 </main>
 
-
-<!-- =======================================================
-     FOOTER
-======================================================= -->
-
 <footer>
-
-    © 2026 Rohan Salunkhe · Aerospace Engineering & Computational Simulation
-
+    © <span id="year">2026</span> Rohan Salunkhe · Aerospace Engineering &amp; Computational Simulation
 </footer>
 
+<a href="#top" class="to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
 
-<!-- =======================================================
-     JAVASCRIPT
-======================================================= -->
+<!-- PROJECT MODAL -->
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal-box">
+        <button class="modal-close" aria-label="Close">×</button>
+        <div class="modal-content"></div>
+    </div>
+</div>
 
 <script>
-
 /* =========================================================
-   PARTICLE SYSTEM
+   PARTICLES
 ========================================================= */
-
-const canvas =
-    document.getElementById("spaceCanvas");
-
-const ctx =
-    canvas.getContext("2d");
-
-let width =
-    window.innerWidth;
-
-let height =
-    window.innerHeight;
-
+const canvas = document.getElementById("spaceCanvas");
+const ctx = canvas.getContext("2d");
+let width = window.innerWidth;
+let height = window.innerHeight;
 
 function resizeCanvas() {
-
-    width =
-        window.innerWidth;
-
-    height =
-        window.innerHeight;
-
-    canvas.width =
-        width;
-
-    canvas.height =
-        height;
-
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
 }
 
 resizeCanvas();
-
-window.addEventListener(
-    "resize",
-    resizeCanvas
-);
-
+window.addEventListener("resize", resizeCanvas);
 
 const particles = [];
+const particleCount = window.innerWidth < 700 ? 45 : 90;
 
-const particleCount =
-    window.innerWidth < 700
-        ? 45
-        : 90;
-
-
-for (
-    let i = 0;
-    i < particleCount;
-    i++
-) {
-
+for (let i = 0; i < particleCount; i++) {
     particles.push({
-
-        x:
-            Math.random() * width,
-
-        y:
-            Math.random() * height,
-
-        size:
-            Math.random() * 1.8 + 0.3,
-
-        speed:
-            Math.random() * 0.35 + 0.08,
-
-        opacity:
-            Math.random() * 0.6 + 0.15
-
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 1.8 + 0.3,
+        speed: Math.random() * 0.35 + 0.08,
+        opacity: Math.random() * 0.6 + 0.15
     });
-
 }
-
-
-function drawParticles() {
-
-    ctx.clearRect(
-        0,
-        0,
-        width,
-        height
-    );
-
-    for (
-        const p of particles
-    ) {
-
-        p.y -= p.speed;
-
-        if (p.y < -5) {
-
-            p.y =
-                height + 5;
-
-            p.x =
-                Math.random() * width;
-
-        }
-
-        ctx.beginPath();
-
-        ctx.arc(
-            p.x,
-            p.y,
-            p.size,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fillStyle =
-            `rgba(
-                125,
-                211,
-                252,
-                ${p.opacity}
-            )`;
-
-        ctx.fill();
-
-    }
-
-}
-
 
 function animateParticles() {
-
-    drawParticles();
-
-    requestAnimationFrame(
-        animateParticles
-    );
-
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+        p.y -= p.speed;
+        if (p.y < -5) {
+            p.y = height + 5;
+            p.x = Math.random() * width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(125, 211, 252, ${p.opacity})`;
+        ctx.fill();
+    }
+    requestAnimationFrame(animateParticles);
 }
 
 animateParticles();
 
-
 /* =========================================================
-   SINGLE FIGHTER JET FLY-BY
+   FIGHTER JET FLY-BY (once, on first scroll)
 ========================================================= */
+const jet = document.getElementById("fighterJet");
+let jetX = -450;
+let jetY = window.innerHeight * 0.28;
+let targetX = -450;
+let targetY = jetY;
+let flying = false;
+let hasFlown = false;
 
-const jet =
-    document.getElementById("fighterJet");
-
-
-let jetX =
-    -450;
-
-let jetY =
-    window.innerHeight * 0.28;
-
-let targetX =
-    -450;
-
-let targetY =
-    jetY;
-
-let flying =
-    false;
-
-let hasFlown =
-    false;
-
-
-/*
- * Start the jet only once when
- * the user starts scrolling.
- */
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        const currentScroll =
-            window.scrollY;
-
-
-        if (
-            !hasFlown &&
-            !flying &&
-            currentScroll > 80
-        ) {
-
-            flying =
-                true;
-
-
-            /*
-             * Make jet visible.
-             */
-
-            jet.style.opacity =
-                "1";
-
-
-            /*
-             * Start outside
-             * left edge.
-             */
-
-            jetX =
-                -450;
-
-
-            /*
-             * Jet flies slightly upward.
-             */
-
-            targetY =
-                window.innerHeight * 0.20;
-
-
-            /*
-             * Destination beyond
-             * right edge.
-             */
-
-            targetX =
-                window.innerWidth + 450;
-
-        }
-
+window.addEventListener("scroll", () => {
+    if (!hasFlown && !flying && window.scrollY > 80) {
+        flying = true;
+        jet.style.opacity = "1";
+        jetX = -450;
+        targetY = window.innerHeight * 0.20;
+        targetX = window.innerWidth + 450;
+        requestAnimationFrame(animateJet);
     }
-);
-
-
-/*
- * Smooth animation.
- */
+}, { passive: true });
 
 function animateJet() {
-
-    if (flying) {
-
-        /*
-         * Horizontal movement.
-         */
-
-        jetX +=
-            (targetX - jetX)
-            * 0.020;
-
-
-        /*
-         * Vertical climb.
-         */
-
-        jetY +=
-            (targetY - jetY)
-            * 0.012;
-
-
-        /*
-         * Calculate flight
-         * progress.
-         */
-
-        const progress =
-            (
-                jetX + 450
-            )
-            /
-            (
-                window.innerWidth + 900
-            );
-
-
-        /*
-         * Slight banking.
-         */
-
-        const rotation =
-            -5 -
-            Math.sin(
-                progress * Math.PI
-            ) * 7;
-
-
-        jet.style.transform =
-            `
-            translate3d(
-                ${jetX}px,
-                ${jetY}px,
-                0
-            )
-            rotate(${rotation}deg)
-            `;
-
-
-        /*
-         * Jet has completely
-         * left the screen.
-         */
-
-        if (
-            jetX >
-            window.innerWidth + 450
-        ) {
-
-            flying =
-                false;
-
-            hasFlown =
-                true;
-
-            jet.style.opacity =
-                "0";
-
-        }
-
+    if (!flying) {
+        return;
     }
-
-
-    requestAnimationFrame(
-        animateJet
-    );
-
+    jetX += (targetX + 50 - jetX) * 0.020;
+    jetY += (targetY - jetY) * 0.012;
+    const progress = (jetX + 450) / (window.innerWidth + 900);
+    const rotation = -5 - Math.sin(progress * Math.PI) * 7;
+    jet.style.transform = `translate3d(${jetX}px, ${jetY}px, 0) rotate(${rotation}deg)`;
+    if (jetX > window.innerWidth + 420) {
+        flying = false;
+        hasFlown = true;
+        jet.style.opacity = "0";
+        return;
+    }
+    requestAnimationFrame(animateJet);
 }
 
-animateJet();
-
+/* =========================================================
+   GRID PARALLAX
+========================================================= */
+const grid = document.querySelector(".space-grid");
+window.addEventListener("mousemove", (event) => {
+    const mx = event.clientX / window.innerWidth - 0.5;
+    const my = event.clientY / window.innerHeight - 0.5;
+    grid.style.transform =
+        `perspective(500px) rotateX(58deg) translate(${mx * 10}px, ${my * 10}px) scale(1.7)`;
+});
 
 /* =========================================================
-   MOUSE PARALLAX
+   NAV: mobile toggle, active link, progress, back-to-top
 ========================================================= */
+const nav = document.getElementById("navbar");
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.querySelectorAll(".nav-links a");
+const progressBar = document.querySelector(".scroll-progress");
+const toTop = document.querySelector(".to-top");
 
-window.addEventListener(
-    "mousemove",
-    (event) => {
+navToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open);
+});
 
-        const mouseX =
-            event.clientX /
-            window.innerWidth -
-            0.5;
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+    });
+});
 
-        const mouseY =
-            event.clientY /
-            window.innerHeight -
-            0.5;
+const sections = [...document.querySelectorAll("main section[id]")];
 
+function onScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = `${(scrollTop / docHeight) * 100}%`;
+    toTop.classList.toggle("show", scrollTop > 600);
 
-        const grid =
-            document.querySelector(
-                ".space-grid"
-            );
-
-
-        if (grid) {
-
-            grid.style.transform =
-                `
-                perspective(500px)
-                rotateX(58deg)
-                translate(
-                    ${mouseX * 10}px,
-                    ${mouseY * 10}px
-                )
-                scale(1.7)
-                `;
-
+    let current = "";
+    for (const section of sections) {
+        if (section.offsetTop - 140 <= scrollTop) {
+            current = section.id;
         }
-
     }
-);
+    navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+    });
+}
 
-
-/* =========================================================
-   SMOOTH NAVIGATION
-========================================================= */
-
-document
-    .querySelectorAll(
-        'a[href^="#"]'
-    )
-    .forEach(
-        link => {
-
-            link.addEventListener(
-                "click",
-                function(event) {
-
-                    const target =
-                        document.querySelector(
-                            this.getAttribute("href")
-                        );
-
-                    if (!target)
-                        return;
-
-                    event.preventDefault();
-
-                    target.scrollIntoView({
-                        behavior: "smooth"
-                    });
-
-                }
-            );
-
-        }
-    );
-
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 /* =========================================================
-   PAGE VISIBILITY
+   REVEAL ON SCROLL
 ========================================================= */
-
-document.addEventListener(
-    "visibilitychange",
-    () => {
-
-        if (
-            document.hidden
-        ) {
-
-            canvas.style.opacity =
-                "0";
-
-        } else {
-
-            canvas.style.opacity =
-                "0.55";
-
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
         }
+    });
+}, { threshold: 0.12 });
 
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+/* =========================================================
+   HERO ROTATING TEXT
+========================================================= */
+const phrases = [
+    "supersonic jet noise",
+    "shock-wave dominated inlets",
+    "rocket turbopump flows",
+    "gas-turbine cycles",
+    "parallel scientific codes"
+];
+const rotator = document.getElementById("rotator");
+let phraseIndex = 0;
+let charIndex = phrases[0].length;
+let deleting = true;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function typeLoop() {
+    const phrase = phrases[phraseIndex];
+    if (deleting) {
+        charIndex--;
+        if (charIndex <= 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+    } else {
+        charIndex++;
+        if (charIndex >= phrases[phraseIndex].length) {
+            deleting = true;
+            rotator.textContent = phrases[phraseIndex];
+            setTimeout(typeLoop, 2200);
+            return;
+        }
     }
-);
+    rotator.textContent = phrases[phraseIndex].slice(0, charIndex) || "\u00a0";
+    setTimeout(typeLoop, deleting ? 35 : 65);
+}
 
+if (!reduceMotion) {
+    setTimeout(typeLoop, 2600);
+}
+
+/* =========================================================
+   PROJECT FILTERS
+========================================================= */
+const filterButtons = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        cards.forEach(card => {
+            const match = filter === "all" || card.dataset.cat.split(" ").includes(filter);
+            card.classList.toggle("hidden", !match);
+            if (match) {
+                card.classList.add("visible");
+            }
+        });
+    });
+});
+
+/* =========================================================
+   PROJECT MODAL
+========================================================= */
+const modal = document.getElementById("projectModal");
+const modalContent = modal.querySelector(".modal-content");
+let lastFocused = null;
+
+function openModal(card) {
+    const details = card.querySelector(".project-details");
+    if (!details) {
+        return;
+    }
+    lastFocused = card;
+    modalContent.innerHTML = details.innerHTML;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    modal.querySelector(".modal-close").focus();
+    if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([modalContent]);
+    }
+}
+
+function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocused) {
+        lastFocused.focus();
+    }
+}
+
+cards.forEach(card => {
+    card.addEventListener("click", () => openModal(card));
+    card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openModal(card);
+        }
+    });
+});
+
+modal.querySelector(".modal-close").addEventListener("click", closeModal);
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        closeModal();
+    }
+});
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+    }
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+
+<!-- Renders the few inline equations in project details -->
+<script>
+window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, startup: { typeset: false } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 </body>
 </html>
-```
