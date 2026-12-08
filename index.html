@@ -2171,7 +2171,7 @@ footer .mono {
             <div class="stat"><strong><span class="count" data-to="8.96" data-dec="2">8.96</span></strong><span>M.Tech CGPA, IIT Kharagpur</span></div>
             <div class="stat"><strong><span class="count" data-to="1" data-dec="0">1</span> yr</strong><span>Industry experience, Atlas Copco</span></div>
             <div class="stat"><strong>ISRO</strong><span>Research intern, LPSC</span></div>
-            <div class="stat"><strong>Compressors</strong><span>CNG, screw &amp; piston — Atlas Copco</span></div>
+            <div class="stat"><strong>Turbomachinery</strong><span>Compressors · turbopumps · turbofans</span></div>
         </div>
 
     </div>
@@ -2242,6 +2242,19 @@ footer .mono {
         <p class="section-intro reveal">Research, industry and teaching.</p>
 
         <div class="timeline">
+
+            <div class="timeline-item reveal">
+                <div class="timeline-head">
+                    <h3>ARDB–DRDO Funded Research Project</h3>
+                    <span class="date">Jul 2026 – Present</span>
+                </div>
+                <div class="company">Aeroacoustics of Supersonic Jets · Dept. of Aerospace Engineering, IIT Kharagpur</div>
+                <ul>
+                    <li>Working under Prof. Mrinal Kaushik on supersonic jet noise for a project funded by the <strong>Aeronautics Research &amp; Development Board (ARDB), DRDO</strong>.</li>
+                    <li>Running 3D <strong>WALE-LES + permeable FW-H</strong> simulations of closely spaced twin supersonic jets on the <strong>PARAM Shakti</strong> supercomputer (2.2 M cells, 120 MPI ranks).</li>
+                    <li>Studying shock-cell structure, screech feedback and far-field directivity to support jet-noise mitigation concepts.</li>
+                </ul>
+            </div>
 
             <div class="timeline-item reveal">
                 <div class="timeline-head">
@@ -2333,83 +2346,65 @@ footer .mono {
             <!-- ============ 1. TWIN JETS (THESIS) ============ -->
             <article class="project-card reveal" data-cat="cfd acoustics hpc" tabindex="0" role="button">
                 <div class="thumb">
-                    <svg viewBox="0 0 840 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="jetA" x1="0" x2="1">
-                                <stop offset="0" stop-color="#8bd8ff" stop-opacity="0.95"/>
-                                <stop offset="1" stop-color="#55b8ff" stop-opacity="0"/>
-                            </linearGradient>
-                            <radialGradient id="glowA" cx="0.2" cy="0.5" r="0.8">
-                                <stop offset="0" stop-color="#123a5e"/>
-                                <stop offset="1" stop-color="#050d18"/>
-                            </radialGradient>
-                        </defs>
-                        <rect width="840" height="360" fill="url(#glowA)"/>
-                        <g fill="none" stroke="#55b8ff" stroke-opacity="0.18">
-                            <circle cx="140" cy="180" r="120"/>
-                            <circle cx="140" cy="180" r="190"/>
-                            <circle cx="140" cy="180" r="260"/>
-                            <circle cx="140" cy="180" r="330"/>
-                            <circle cx="140" cy="180" r="400"/>
-                        </g>
-                        <path d="M40 115 L130 125 L130 160 L40 165 Z" fill="#1f3d5c" stroke="#8bd8ff" stroke-opacity="0.5"/>
-                        <path d="M40 195 L130 200 L130 235 L40 245 Z" fill="#1f3d5c" stroke="#8bd8ff" stroke-opacity="0.5"/>
-                        <path d="M130 125 Q480 110 840 90 L840 190 Q480 170 130 160 Z" fill="url(#jetA)" opacity="0.55"/>
-                        <path d="M130 200 Q480 190 840 170 L840 270 Q480 250 130 235 Z" fill="url(#jetA)" opacity="0.55"/>
-                        <g stroke="#e6f6ff" stroke-width="1.6" fill="none" opacity="0.75">
-                            <path d="M130 125 L175 142 L130 160 M175 142 L220 125 L265 142 L220 160 L175 142 M265 142 L310 126 L355 142 L310 158 L265 142 M355 142 L398 128 L440 142 L398 156 Z"/>
-                            <path d="M130 200 L175 217 L130 235 M175 217 L220 200 L265 217 L220 235 L175 217 M265 217 L310 201 L355 217 L310 233 L265 217 M355 217 L398 203 L440 217 L398 231 Z"/>
-                        </g>
-                        <text x="790" y="335" text-anchor="end" fill="#9eafc2" font-family="Inter, Arial" font-size="15" letter-spacing="3">TWIN SUPERSONIC JETS · SHOCK CELLS · FW-H</text>
-                    </svg>
-                    <span class="badge live">M.Tech thesis · ongoing</span>
+                    <img src="assets/img/twinjet-mach-cover.jpg" alt="Mid-plane Mach-number contour of the 3D twin supersonic jet LES" loading="lazy">
+                    <span class="badge live">ARDB–DRDO · M.Tech thesis</span>
                 </div>
                 <div class="project-body">
                     <div class="project-meta">Jul 2026 – Present · IIT Kharagpur</div>
                     <h3>Aeroacoustics of Closely Spaced Supersonic Twin Jets</h3>
                     <p>
-                        3D WALE-LES of a twin-plume supersonic exhaust in ANSYS Fluent with a permeable FW-H surface
-                        for far-field noise — 2.2 M-cell polyhedral mesh, 120 MPI ranks on PARAM Shakti with a
-                        Slurm checkpoint/restart workflow.
+                        3D WALE-LES of twin C-D supersonic jets (S/D<sub>e</sub> ≈ 1.58, NPR 4.0) in ANSYS Fluent with a
+                        permeable FW-H surface — 2.2 M polyhedral cells on 120 MPI ranks, PARAM Shakti.
                     </p>
-                    <span class="highlight">2.2 M cells · 9,950 time steps · 7 far-field receivers</span>
+                    <span class="highlight">Far-field OASPL 172.7 dB (0°) → 143.0 dB (90°)</span>
                     <div class="tags">
                         <span class="tag">ANSYS Fluent</span>
                         <span class="tag">WALE-LES</span>
                         <span class="tag">FW-H</span>
                         <span class="tag">Slurm / HPC</span>
-                        <span class="tag">FFT / SPL</span>
                     </div>
                     <span class="more">View details →</span>
                 </div>
                 <div class="project-details">
-                    <div class="project-meta">M.Tech Thesis · Jul 2026 – Present</div>
-                    <h3>Aeroacoustics of Closely Spaced Supersonic Twin Jets</h3>
+                    <div class="project-meta">ARDB–DRDO funded · M.Tech thesis · Jul 2026 – Present</div>
+                    <h3>Computational Investigation of Closely Spaced Supersonic Twin-Jet Aeroacoustics Using LES and the FW-H Analogy</h3>
                     <div class="kpis">
-                        <div class="kpi"><strong>2.2 M</strong><span>polyhedral cells</span></div>
+                        <div class="kpi"><strong>2.198 M</strong><span>polyhedral cells</span></div>
                         <div class="kpi"><strong>120</strong><span>MPI ranks (PARAM Shakti)</span></div>
-                        <div class="kpi"><strong>9,950</strong><span>LES time steps</span></div>
-                        <div class="kpi"><strong>7</strong><span>far-field receivers</span></div>
+                        <div class="kpi"><strong>NPR 4.0</strong><span>M<sub>e</sub> = 1.384, under-expanded</span></div>
+                        <div class="kpi"><strong>172.7 dB</strong><span>peak OASPL, θ = 0°, r = 20D<sub>e</sub></span></div>
                     </div>
+                    <h4>Motivation</h4>
+                    <p>
+                        Closely spaced twin supersonic exhausts on tactical aircraft and multi-engine launch vehicles interact
+                        through their shear layers and shock cells, producing dynamic loads above 170 dB that threaten aft
+                        structures with sonic fatigue. Predicting this needs scale-resolving turbulence modelling coupled with
+                        far-field acoustic projection.
+                    </p>
                     <h4>What I did</h4>
                     <ul>
-                        <li>Built a <strong>2.2-million-cell polyhedral mesh</strong> and ran 3D <strong>WALE-LES</strong> in ANSYS Fluent for 9,950 time steps on <strong>120 MPI ranks</strong>, using a Slurm checkpoint/restart workflow on the PARAM Shakti supercomputer.</li>
-                        <li>Verified the <strong>permeable FW-H</strong> workflow first on a 2D axisymmetric benchmark before applying it to the 3D case.</li>
-                        <li>Quantified a <strong>5.8–12.0 dB start-up bias</strong> in overall sound pressure level across seven receivers in the 3D twin-plume baseline — i.e. how much the initial transient contaminates the acoustic statistics.</li>
-                        <li>Spectra show a broad <strong>4–6 kHz</strong> feature but no discrete screech tone at the current resolution; a higher-resolution follow-up is planned.</li>
+                        <li>Validated the CAA workflow step-by-step: a 2D cylinder vortex-shedding case, then a <strong>2D axisymmetric single-jet benchmark</strong> with a permeable FW-H surface (density-based Roe-FDS).</li>
+                        <li>Designed a compact circular C-D nozzle (D<sub>e</sub> = 9.503 mm, A<sub>e</sub>/A<sub>t</sub> = 1.115) for tight twin packaging and checked it with 2D SST k-ω RANS.</li>
+                        <li>Built the 3D twin-jet domain and a <strong>2.198 M-cell polyhedral mesh</strong>; ran <strong>WALE-LES</strong> (Δt = 1 µs) for 9,950 steps on <strong>120 MPI ranks</strong> with checkpointed Slurm restarts.</li>
+                        <li>Confirmed symmetric under-expanded operation (M<sub>e</sub> = 1.384, P<sub>e</sub>/P<sub>a</sub> = 1.274, &lt; 0.002 % inter-nozzle mass-flow deviation).</li>
+                        <li>Showed that removing the first 1.5 ms start-up transient is essential — it otherwise inflates OASPL by <strong>5.8–12.0 dB</strong>.</li>
+                        <li>Post-transient spectra show strong downstream beaming and a broad <strong>4–6 kHz</strong> hump with no locked screech tone; diagnosed the causes (e.g. knife-edge nozzle lip) and planned a higher-resolution follow-up.</li>
                     </ul>
-                    <h4>Why it matters</h4>
-                    <p>
-                        Closely spaced twin nozzles (as on twin-engine fighters) can couple acoustically, amplifying screech
-                        and causing structural fatigue. Resolving the shock-cell / shear-layer interaction is the first
-                        step toward evaluating noise-mitigation concepts.
-                    </p>
+                    <h4>Figures</h4>
+                    <div class="gallery">
+                        <figure class="wide"><img src="assets/img/twinjet-mach.jpg" alt="Mach-number contour" loading="lazy"><figcaption>Mid-plane Mach-number contour, 3D twin-jet WALE-LES (NPR 4.0)</figcaption></figure>
+                        <figure class="dark"><img src="assets/img/twinjet-mesh.jpg" alt="Polyhedral mesh" loading="lazy"><figcaption>2.198 M-cell polyhedral mesh</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-domain.jpg" alt="Computational domain" loading="lazy"><figcaption>Twin-nozzle CAD and computational domain</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-oaspl.jpg" alt="OASPL directivity" loading="lazy"><figcaption>OASPL directivity — full record vs post-transient</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-psd.jpg" alt="Acoustic PSD" loading="lazy"><figcaption>FW-H acoustic PSD at far-field receivers</figcaption></figure>
+                        <figure class="wide"><img src="assets/img/twinjet-nearfield.jpg" alt="Near-field shock diamonds" loading="lazy"><figcaption>Near-field shock diamonds and inter-jet interaction (2D planar study)</figcaption></figure>
+                    </div>
                     <div class="tags">
-                        <span class="tag">ANSYS Fluent</span>
+                        <span class="tag">ANSYS Fluent 2024 R2</span>
                         <span class="tag">WALE-LES</span>
                         <span class="tag">Permeable FW-H</span>
                         <span class="tag">Polyhedral meshing</span>
-                        <span class="tag">Slurm</span>
+                        <span class="tag">PARAM Shakti · Slurm</span>
                         <span class="tag">Python post-processing</span>
                     </div>
                 </div>
@@ -2417,8 +2412,8 @@ footer .mono {
 
             <!-- ============ 2. LPSC TURBOPUMP ============ -->
             <article class="project-card reveal" data-cat="cfd propulsion" tabindex="0" role="button">
-                <div class="thumb light">
-                    <img src="assets/img/turbopump-efficiency.jpg" alt="Impeller efficiency versus surface roughness" loading="lazy">
+                <div class="thumb">
+                    <img src="assets/img/ce20-turbopump-cover.jpg" alt="ISRO CE-20 cryogenic engine with its turbopump powerhead highlighted" loading="lazy">
                     <span class="badge">ISRO · LPSC</span>
                 </div>
                 <div class="project-body">
@@ -2456,6 +2451,7 @@ footer .mono {
                     </ul>
                     <h4>Figures</h4>
                     <div class="gallery">
+                        <figure class="wide dark"><img src="assets/img/ce20-turbopump-cover.jpg" alt="CE-20 engine and turbopump powerhead" loading="lazy"><figcaption>Context: ISRO CE-20 cryogenic engine and its turbopump powerhead (image: ISRO/LPSC, GODL-India)</figcaption></figure>
                         <figure><img src="assets/img/turbopump-efficiency.jpg" alt="Efficiency vs roughness" loading="lazy"><figcaption>Efficiency vs roughness</figcaption></figure>
                         <figure><img src="assets/img/turbopump-head.jpg" alt="Head vs roughness" loading="lazy"><figcaption>Head vs roughness</figcaption></figure>
                         <figure class="wide"><img src="assets/img/turbopump-grid.jpg" alt="Grid independence study" loading="lazy"><figcaption>Grid-independence study (head vs number of elements)</figcaption></figure>
@@ -2728,53 +2724,64 @@ footer .mono {
             <!-- ============ 8. DUAL-NOZZLE 3D PRINTER ============ -->
             <article class="project-card reveal" data-cat="design" tabindex="0" role="button">
                 <div class="thumb">
-                    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <rect width="640" height="360" fill="#071422"/>
-                        <g stroke="#55b8ff" stroke-width="3" fill="none" stroke-opacity="0.7">
-                            <rect x="170" y="50" width="300" height="250" rx="6"/>
-                            <line x1="170" y1="120" x2="470" y2="120"/>
-                        </g>
-                        <rect x="270" y="105" width="100" height="40" rx="5" fill="#1f3d5c" stroke="#8bd8ff"/>
-                        <path d="M292 145 L300 168 L308 145 Z M332 145 L340 168 L348 145 Z" fill="#f5a524"/>
-                        <g fill="#8bd8ff" fill-opacity="0.8">
-                            <rect x="250" y="250" width="140" height="10"/>
-                            <rect x="262" y="240" width="116" height="10"/>
-                            <rect x="274" y="230" width="92" height="10"/>
-                        </g>
-                        <g fill="#f5a524" fill-opacity="0.55">
-                            <rect x="250" y="230" width="20" height="20"/>
-                            <rect x="370" y="230" width="20" height="20"/>
-                        </g>
-                        <rect x="210" y="262" width="220" height="10" fill="#3a5a7a"/>
-                        <text x="620" y="340" text-anchor="end" fill="#9eafc2" font-family="Inter, Arial" font-size="13" letter-spacing="3">MODEL + SUPPORT EXTRUSION</text>
-                    </svg>
+                    <img src="assets/img/printer-cover.jpg" alt="Assembled bi-nozzle 3D printer" loading="lazy">
                     <span class="badge">B.Tech thesis</span>
                 </div>
                 <div class="project-body">
                     <div class="project-meta">May 2023 – May 2024 · WCE Sangli</div>
-                    <h3>Dual-Nozzle FDM 3D Printer</h3>
-                    <p>Designed, built and tuned a dual-nozzle printer for simultaneous model and support deposition, including Marlin firmware configuration.</p>
-                    <span class="highlight">Design → fabrication → firmware → testing</span>
+                    <h3>Bi-Nozzle (Dual-Nozzle) FDM 3D Printer</h3>
+                    <p>Designed, built and calibrated a 300 × 300 × 400 mm dual-extrusion printer for multi-material / multi-colour parts and dissolvable supports.</p>
+                    <span class="highlight">6 build issues diagnosed &amp; fixed → fully operational</span>
                     <div class="tags">
-                        <span class="tag">Mechanical design</span>
-                        <span class="tag">Marlin</span>
-                        <span class="tag">Additive mfg.</span>
+                        <span class="tag">Machine design</span>
+                        <span class="tag">Marlin 2.0</span>
+                        <span class="tag">Calibration</span>
                     </div>
                     <span class="more">View details →</span>
                 </div>
                 <div class="project-details">
-                    <div class="project-meta">B.Tech Thesis · May 2023 – May 2024</div>
-                    <h3>Development, Testing and Optimization of a Dual-Nozzle 3D Printer</h3>
-                    <h4>What I did</h4>
+                    <div class="project-meta">B.Tech thesis · Walchand College of Engineering, Sangli · Guide: Dr. S. U. Sapkal</div>
+                    <h3>Design, Development and Testing of a Bi-Nozzle 3D Printer</h3>
+                    <div class="kpis">
+                        <div class="kpi"><strong>300×300×400</strong><span>build volume, mm</span></div>
+                        <div class="kpi"><strong>2 × 0.4 mm</strong><span>brass nozzles, 1.75 mm filament</span></div>
+                        <div class="kpi"><strong>MKS Gen L</strong><span>controller, Marlin 2.0</span></div>
+                        <div class="kpi"><strong>Auto</strong><span>bed levelling</span></div>
+                    </div>
+                    <h4>Goal</h4>
+                    <p>
+                        A single-nozzle printer can't print two materials or colours without stopping, and supports must be printed
+                        in the build material. Two independent nozzles allow simultaneous multi-material printing and
+                        dissolvable/different-material supports, cutting print time for complex parts.
+                    </p>
+                    <h4>Build</h4>
                     <ul>
-                        <li>Designed and fabricated a <strong>dual-nozzle FDM 3D printer</strong> for simultaneous deposition of model and support materials.</li>
-                        <li>Optimized <strong>extrusion synchronization</strong> between the two nozzles.</li>
-                        <li>Configured and programmed open-source <strong>Marlin firmware</strong> for the custom hardware to improve print performance and dimensional accuracy.</li>
+                        <li>Extrusion-profile frame with 10 mm (X/Y) and 12 mm (Z) chrome-plated guide rods on LM10UU/LM12UU bearings, timing-belt X-Y drive and dual lead-screw Z.</li>
+                        <li>Dual hot-end assembly (heat sinks, heaters, thermistors) fed by geared Bowden extruders; heated bed; MKS Gen L controller with stepper drivers, end-stops, thermistors and LCD.</li>
+                        <li>Supports PLA, ABS, PVA and nylon; sliced in Cura / Creality slicer; USB and SD-card operation.</li>
                     </ul>
+                    <h4>Problems solved</h4>
+                    <ul>
+                        <li><strong>Firmware:</strong> hot-end temperature and configuration faults fixed by migrating to Marlin bug-fix 2.0.</li>
+                        <li><strong>Improper extrusion &amp; gear slippage:</strong> traced to PTFE-tube fit at the heat-break and high feed rates — replaced hot-ends, relocated extruder motors, re-tuned steps/mm.</li>
+                        <li><strong>Hot-end heating:</strong> manual PID tuning plus firmware update.</li>
+                        <li><strong>Nozzle levelling:</strong> designed a new hot-end mount with Z-slots so both nozzle tips can be set in one plane.</li>
+                        <li><strong>Bed levelling:</strong> lead-nut and spring-screw adjustment, assembly calibration and auto bed levelling.</li>
+                        <li><strong>Calibration:</strong> Z-offset via G-code, extruder/axis steps-per-mm (M92/M500), calibration cubes and dual-extruder X/Y offset alignment.</li>
+                    </ul>
+                    <h4>Figures</h4>
+                    <div class="gallery">
+                        <figure><img src="assets/img/printer-assembled.jpg" alt="Assembled printer" loading="lazy"><figcaption>Assembled bi-nozzle printer</figcaption></figure>
+                        <figure class="dark"><img src="assets/img/printer-concept.jpg" alt="Conceptual CAD" loading="lazy"><figcaption>Conceptual CAD model</figcaption></figure>
+                        <figure><img src="assets/img/printer-hotend-mount.jpg" alt="Hot-end mount" loading="lazy"><figcaption>Redesigned hot-end mount with Z-adjustment slot</figcaption></figure>
+                        <figure><img src="assets/img/printer-lcd.jpg" alt="LCD controller" loading="lazy"><figcaption>LCD controller running the configured firmware</figcaption></figure>
+                        <figure class="wide"><img src="assets/img/printer-first-layer.jpg" alt="First layer test" loading="lazy"><figcaption>First-layer / Z-offset calibration print</figcaption></figure>
+                    </div>
                     <div class="tags">
                         <span class="tag">SOLIDWORKS</span>
-                        <span class="tag">Fabrication</span>
+                        <span class="tag">Fabrication &amp; assembly</span>
                         <span class="tag">Marlin firmware</span>
+                        <span class="tag">PID tuning</span>
                         <span class="tag">Additive manufacturing</span>
                     </div>
                 </div>
