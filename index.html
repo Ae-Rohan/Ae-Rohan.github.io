@@ -9,7 +9,7 @@
 <meta name="description"
       content="Rohan Salunkhe — M.Tech Aerospace Engineering, IIT Kharagpur. CFD, LES aeroacoustics of supersonic jets, turbomachinery, gas-turbine propulsion and HPC. Projects, experience and resume.">
 <meta name="author" content="Rohan Salunkhe">
-<meta name="theme-color" content="#030914">
+<meta name="theme-color" content="#05070d">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rohan Salunkhe | Aerospace Engineer">
@@ -17,11 +17,15 @@
 <meta property="og:url" content="https://ae-rohan.github.io/">
 <meta property="og:image" content="https://ae-rohan.github.io/assets/img/inlet-mach.jpg">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030914'/%3E%3Cpath d='M8 34 L44 30 L58 32 L44 34 Z M36 31 L22 14 L28 31 Z M36 33 L22 50 L28 33 Z' fill='%2355b8ff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cpath d='M32 6 C40 14 42 26 40 40 L24 40 C22 26 24 14 32 6 Z' fill='%23e9f1fb'/%3E%3Cpath d='M26 40 L32 58 L38 40 Z' fill='%23ff8a3d'/%3E%3Ccircle cx='32' cy='22' r='4' fill='%237fd4ff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 /* =========================================================
-   GLOBAL
+   THEME — "afterburner & shock diamonds"
 ========================================================= */
 * {
     margin: 0;
@@ -30,17 +34,25 @@
 }
 
 :root {
-    --bg: #030914;
-    --bg2: #06111f;
-    --card: rgba(10, 25, 43, 0.78);
-    --text: #f5f9ff;
-    --muted: #9eafc2;
-    --accent: #55b8ff;
-    --accent2: #8bd8ff;
-    --warm: #f5a524;
-    --border: rgba(255, 255, 255, 0.10);
-    --max-width: 1180px;
+    --bg: #05070d;
+    --bg2: #0a0f1c;
+    --panel: rgba(13, 19, 34, 0.78);
+    --text: #eef3fb;
+    --muted: #93a1b8;
+    --ice: #7fd4ff;
+    --ice2: #bfe9ff;
+    --burn: #ff8a3d;
+    --burn2: #ffb547;
+    --plasma: #ff5a4e;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hot: rgba(255, 138, 61, 0.45);
+    --grad-burn: linear-gradient(135deg, #ffc65c 0%, #ff8a3d 55%, #ff5a4e 100%);
+    --grad-text: linear-gradient(90deg, #bfe9ff 0%, #ffffff 40%, #ffb547 75%, #ff8a3d 100%);
+    --max-width: 1200px;
     --radius: 14px;
+    --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 
 html {
@@ -50,14 +62,18 @@ html {
 }
 
 body {
-    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-family: var(--font-body);
     background:
-        radial-gradient(circle at 80% 10%, rgba(35, 130, 210, 0.12), transparent 35%),
-        radial-gradient(circle at 10% 70%, rgba(20, 100, 180, 0.08), transparent 30%),
+        radial-gradient(1200px 600px at 85% -10%, rgba(255, 138, 61, 0.10), transparent 60%),
+        radial-gradient(900px 700px at -10% 40%, rgba(127, 212, 255, 0.07), transparent 60%),
         var(--bg);
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
+}
+
+h1, h2, h3, .logo {
+    font-family: var(--font-head);
 }
 
 a {
@@ -70,13 +86,17 @@ img {
     display: block;
 }
 
+::selection {
+    background: rgba(255, 138, 61, 0.35);
+}
+
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--burn2);
     outline-offset: 3px;
 }
 
 /* =========================================================
-   BACKGROUND
+   BACKGROUND — star streaks + faint schlieren grid
 ========================================================= */
 #spaceCanvas {
     position: fixed;
@@ -85,99 +105,127 @@ img {
     height: 100%;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.55;
 }
 
-.space-grid {
+.bg-grid {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.11;
+    opacity: 0.5;
     background-image:
-        linear-gradient(rgba(85, 184, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(85, 184, 255, 0.08) 1px, transparent 1px);
-    background-size: 80px 80px;
-    transform: perspective(500px) rotateX(58deg) scale(1.7);
-    transform-origin: center bottom;
-}
-
-.aerospace-glow {
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(85, 184, 255, 0.09), transparent 70%);
-    top: 10%;
-    right: -180px;
-    filter: blur(20px);
-    z-index: 0;
-    pointer-events: none;
-    animation: glowFloat 8s ease-in-out infinite alternate;
-}
-
-@keyframes glowFloat {
-    from { transform: translateY(-20px); }
-    to { transform: translateY(40px); }
+        linear-gradient(rgba(127, 212, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127, 212, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
 }
 
 /* =========================================================
-   FIGHTER JET FLY-BY
+   FLY-BY JET WITH MACH CONE
 ========================================================= */
 #fighterJet {
     position: fixed;
-    width: 380px;
-    height: 175px;
+    width: 300px;
+    height: 132px;
     left: 0;
     top: 0;
-    z-index: 2;
+    z-index: 40;
     pointer-events: none;
-    color: rgba(155, 220, 255, 0.22);
-    filter:
-        drop-shadow(0 0 10px rgba(85, 184, 255, 0.40))
-        drop-shadow(0 0 35px rgba(85, 184, 255, 0.18));
-    transform: translate3d(-450px, 28vh, 0) rotate(-5deg);
+    color: rgba(222, 234, 248, 0.8);
+    filter: drop-shadow(0 0 10px rgba(127, 212, 255, 0.35));
+    transform: translate3d(-500px, 30vh, 0);
     will-change: transform;
     opacity: 0;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.4s ease;
 }
 
 #fighterJet svg {
+    position: relative;
     width: 100%;
     height: 100%;
     overflow: visible;
+    z-index: 2;
 }
 
 .jet-body { fill: currentColor; }
-.jet-highlight { fill: rgba(225, 245, 255, 0.30); }
-.jet-cockpit { fill: rgba(100, 190, 240, 0.45); }
-.jet-engine { fill: rgba(30, 80, 115, 0.75); }
+.jet-highlight { fill: rgba(255, 255, 255, 0.35); }
+.jet-cockpit { fill: rgba(127, 212, 255, 0.75); }
+.jet-engine { fill: rgba(40, 52, 72, 0.9); }
 
-.jet-exhaust {
+.jet-flame {
     position: absolute;
-    width: 120px;
-    height: 25px;
-    left: -95px;
-    top: 75px;
-    background: linear-gradient(90deg, transparent, rgba(70, 170, 255, 0.08), rgba(110, 215, 255, 0.85), rgba(255, 255, 255, 0.40), transparent);
-    filter: blur(6px);
-    clip-path: polygon(100% 50%, 75% 10%, 0 40%, 0 60%, 75% 90%);
-    animation: exhaustFlicker 0.12s infinite alternate;
-}
-
-.contrail {
-    position: absolute;
-    width: 340px;
-    height: 3px;
-    left: -320px;
-    top: 86px;
-    background: linear-gradient(90deg, transparent, rgba(160, 220, 255, 0.35));
+    left: -58px;
+    top: 56px;
+    width: 92px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 100% 50%, #fff 0%, #ffd27a 20%, #ff8a3d 45%, rgba(255, 90, 78, 0) 75%);
     filter: blur(2px);
+    animation: flicker 0.08s infinite alternate;
 }
 
-@keyframes exhaustFlicker {
-    from { opacity: 0.7; transform: scaleX(0.92); }
-    to { opacity: 1; transform: scaleX(1.05); }
+.jet-diamonds {
+    position: absolute;
+    left: -60px;
+    top: 61px;
+    width: 70px;
+    height: 10px;
+    background: repeating-linear-gradient(90deg, rgba(191, 233, 255, 0.9) 0 3px, transparent 3px 16px);
+    mask-image: linear-gradient(90deg, transparent, #000);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+    filter: blur(1px);
+}
+
+.mach-line {
+    position: absolute;
+    right: 6px;
+    top: 65px;
+    width: 420px;
+    height: 1.5px;
+    transform-origin: 100% 50%;
+    background: linear-gradient(90deg, rgba(127, 212, 255, 0), rgba(191, 233, 255, 0.55));
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.mach-line.up { transform: rotate(39deg); }
+.mach-line.down { transform: rotate(-39deg); }
+
+.vapor-cone {
+    position: absolute;
+    left: 118px;
+    top: 8px;
+    width: 70px;
+    height: 116px;
+    border-radius: 50%;
+    border-left: 6px solid rgba(235, 245, 255, 0.55);
+    filter: blur(5px);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+#fighterJet.supersonic .mach-line { opacity: 1; }
+#fighterJet.supersonic .vapor-cone { opacity: 1; transform: scale(1); }
+
+.mach-tag {
+    position: absolute;
+    right: -10px;
+    top: -6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ice2);
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+#fighterJet.supersonic .mach-tag { opacity: 0.8; }
+
+@keyframes flicker {
+    from { opacity: 0.75; transform: scaleX(0.9); }
+    to { opacity: 1; transform: scaleX(1.06); }
 }
 
 /* =========================================================
@@ -189,15 +237,15 @@ nav {
     left: 0;
     width: 100%;
     z-index: 100;
-    background: rgba(3, 9, 20, 0.75);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: rgba(5, 7, 13, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
 }
 
 .nav-container {
     max-width: var(--max-width);
-    height: 72px;
+    height: 70px;
     margin: auto;
     padding: 0 25px;
     display: flex;
@@ -207,13 +255,24 @@ nav {
 }
 
 .logo {
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
-.logo span {
-    color: var(--accent);
+.logo-mark {
+    width: 26px;
+    height: 26px;
+}
+
+.logo-text span {
+    background: var(--grad-burn);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .nav-links {
@@ -232,7 +291,7 @@ nav {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--accent);
+    color: var(--text);
 }
 
 .nav-links a.active::after {
@@ -240,23 +299,28 @@ nav {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -6px;
+    bottom: -7px;
     height: 2px;
     border-radius: 2px;
-    background: var(--accent);
+    background: var(--grad-burn);
+    box-shadow: 0 0 10px rgba(255, 138, 61, 0.8);
 }
 
 .nav-links .nav-cta {
-    color: #03101c;
-    background: var(--accent);
+    color: #1a0d03;
+    background: var(--grad-burn);
     padding: 8px 16px;
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: 700;
 }
 
 .nav-links .nav-cta:hover {
-    color: #03101c;
-    background: var(--accent2);
+    color: #1a0d03;
+    box-shadow: 0 0 22px rgba(255, 138, 61, 0.55);
+}
+
+.nav-links .nav-cta.active::after {
+    display: none;
 }
 
 .nav-toggle {
@@ -298,14 +362,143 @@ nav.open .nav-toggle span { background: transparent; }
 nav.open .nav-toggle span::before { transform: translateY(6px) rotate(45deg); }
 nav.open .nav-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
 
-/* scroll progress bar */
 .scroll-progress {
     position: absolute;
     left: 0;
     bottom: -1px;
     height: 2px;
     width: 0;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    background: var(--grad-burn);
+    box-shadow: 0 0 12px rgba(255, 138, 61, 0.9);
+}
+
+/* =========================================================
+   FLIGHT TRACK (rocket scroll indicator)
+========================================================= */
+.flight-track {
+    position: fixed;
+    right: 26px;
+    top: 20vh;
+    height: 60vh;
+    width: 30px;
+    z-index: 60;
+    pointer-events: none;
+}
+
+.track-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 9px);
+}
+
+.track-fill {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 2px;
+    height: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(0deg, rgba(255, 90, 78, 0.1), var(--burn) 70%, var(--burn2));
+    box-shadow: 0 0 10px rgba(255, 138, 61, 0.7);
+}
+
+.track-dot {
+    position: absolute;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: var(--bg);
+    pointer-events: auto;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.track-dot.passed {
+    background: var(--burn2);
+    border-color: var(--burn2);
+    box-shadow: 0 0 10px rgba(255, 181, 71, 0.8);
+}
+
+.track-dot span {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.track-dot:hover span,
+.track-dot.current span {
+    opacity: 1;
+}
+
+.track-dot.current span {
+    color: var(--burn2);
+}
+
+.track-rocket {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 16px;
+    height: 36px;
+    transform: translate(-50%, 50%);
+}
+
+.track-rocket svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 6px rgba(127, 212, 255, 0.5));
+}
+
+.track-rocket .flame {
+    position: absolute;
+    left: 50%;
+    top: 31px;
+    width: 8px;
+    height: 18px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+    background: linear-gradient(180deg, #fff, #ffd27a 30%, #ff8a3d 60%, rgba(255, 90, 78, 0));
+    filter: blur(0.6px);
+    animation: flameV 0.09s infinite alternate;
+    transform-origin: 50% 0;
+}
+
+@keyframes flameV {
+    from { transform: translateX(-50%) scaleY(0.8); opacity: 0.85; }
+    to { transform: translateX(-50%) scaleY(1.15); opacity: 1; }
+}
+
+.track-readout {
+    position: absolute;
+    top: calc(100% + 44px);
+    right: -4px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.track-readout b {
+    color: var(--ice2);
+    font-weight: 500;
 }
 
 /* =========================================================
@@ -328,17 +521,38 @@ section {
 }
 
 .section-label {
-    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ice);
+    font-family: var(--font-mono);
     font-size: 12px;
-    letter-spacing: 3px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.section-label .lbl-num {
+    color: var(--burn2);
+}
+
+.section-label .lbl-num::before {
+    content: "// ";
+    color: var(--muted);
+}
+
+.section-label::after {
+    content: "";
+    width: 46px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ice), transparent);
 }
 
 .section-title {
-    font-size: clamp(32px, 5vw, 46px);
-    line-height: 1.1;
-    margin-bottom: 18px;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
 }
 
 .section-intro {
@@ -351,7 +565,7 @@ section {
 .reveal {
     opacity: 0;
     transform: translateY(26px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition: opacity 0.8s cubic-bezier(.2, .7, .2, 1), transform 0.8s cubic-bezier(.2, .7, .2, 1);
 }
 
 .reveal.visible {
@@ -359,22 +573,49 @@ section {
     transform: none;
 }
 
+/* shock-wave divider between sections */
+.shock-divider {
+    position: relative;
+    z-index: 5;
+    height: 40px;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    overflow: hidden;
+    opacity: 0.6;
+}
+
+.shock-divider svg {
+    width: 100%;
+    height: 100%;
+}
+
+.shock-divider .flow {
+    stroke-dasharray: 6 10;
+    animation: dashFlow 2.5s linear infinite;
+}
+
+@keyframes dashFlow {
+    to { stroke-dashoffset: -32; }
+}
+
 /* =========================================================
    BUTTONS
 ========================================================= */
 .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     padding: 13px 22px;
-    border-radius: 7px;
+    border-radius: 9px;
+    font-family: var(--font-body);
     font-size: 14px;
     font-weight: 700;
     border: 1px solid var(--border);
-    transition: transform 0.3s, border-color 0.3s, background 0.3s, color 0.3s;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s, color 0.3s, box-shadow 0.3s;
     cursor: pointer;
-    font-family: inherit;
+    overflow: hidden;
 }
 
 .btn:hover {
@@ -387,23 +628,41 @@ section {
 }
 
 .btn-primary {
-    color: #03101c;
-    background: var(--accent);
-    border-color: var(--accent);
+    color: #1a0d03;
+    background: var(--grad-burn);
+    border-color: transparent;
+    box-shadow: 0 8px 26px rgba(255, 106, 61, 0.25);
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s;
 }
 
 .btn-primary:hover {
-    background: var(--accent2);
+    box-shadow: 0 10px 34px rgba(255, 138, 61, 0.55);
+}
+
+.btn-primary:hover::after {
+    left: 130%;
 }
 
 .btn-outline {
-    background: rgba(255, 255, 255, 0.025);
+    background: rgba(255, 255, 255, 0.03);
     color: var(--text);
 }
 
 .btn-outline:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--ice);
+    color: var(--ice2);
+    box-shadow: 0 0 22px rgba(127, 212, 255, 0.18);
 }
 
 /* =========================================================
@@ -413,7 +672,8 @@ section {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 130px;
+    padding-top: 120px;
+    padding-bottom: 70px;
     overflow: hidden;
 }
 
@@ -428,18 +688,29 @@ section {
 .hero-name-bg {
     position: absolute;
     left: 50%;
-    top: 42%;
+    top: 36%;
     transform: translate(-50%, -50%);
     width: 100vw;
     text-align: center;
-    font-size: clamp(100px, 20vw, 300px);
+    font-family: var(--font-head);
+    font-size: clamp(100px, 19vw, 290px);
     line-height: 0.8;
-    font-weight: 900;
-    letter-spacing: -10px;
-    color: rgba(85, 184, 255, 0.055);
+    font-weight: 700;
+    letter-spacing: -6px;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(127, 212, 255, 0.05);
     white-space: nowrap;
     user-select: none;
-    z-index: 1;
+    z-index: 0;
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
 }
 
 .hero-status {
@@ -453,8 +724,6 @@ section {
     padding: 6px 14px;
     border-radius: 30px;
     margin-bottom: 22px;
-    position: relative;
-    z-index: 7;
 }
 
 .pulse {
@@ -472,82 +741,198 @@ section {
 }
 
 .hero-tag {
-    color: var(--accent);
-    font-size: 13px;
-    letter-spacing: 3px;
+    font-family: var(--font-mono);
+    color: var(--ice);
+    font-size: 12.5px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    margin-bottom: 18px;
-    position: relative;
-    z-index: 7;
+    margin-bottom: 16px;
+}
+
+.hero-tag b {
+    color: var(--burn2);
+    font-weight: 500;
 }
 
 .hero h1 {
-    font-size: clamp(46px, 8vw, 92px);
+    font-size: clamp(44px, 6.6vw, 84px);
     line-height: 0.98;
-    letter-spacing: -3px;
-    max-width: 900px;
-    margin-bottom: 26px;
-    position: relative;
-    z-index: 7;
+    letter-spacing: -2.5px;
+    margin-bottom: 24px;
 }
 
-.hero h1 span {
-    color: var(--accent);
+.hero h1 .grad {
+    background: var(--grad-text);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: heatSheen 6s ease-in-out infinite alternate;
+}
+
+@keyframes heatSheen {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
 }
 
 .hero-subtitle {
-    max-width: 720px;
+    max-width: 600px;
     color: var(--muted);
-    font-size: clamp(17px, 2vw, 21px);
-    margin-bottom: 36px;
-    position: relative;
-    z-index: 7;
+    font-size: clamp(16.5px, 1.6vw, 19px);
+    margin-bottom: 34px;
 }
 
 .hero-subtitle .rotator {
     color: var(--text);
     font-weight: 600;
-    border-right: 2px solid var(--accent);
+    border-right: 2px solid var(--burn);
     padding-right: 3px;
     white-space: nowrap;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
+}
+
+/* test-cell window with live exhaust visualization */
+.test-cell {
     position: relative;
-    z-index: 7;
+    aspect-ratio: 16 / 10.5;
+    border-radius: 16px;
+    border: 1px solid rgba(127, 212, 255, 0.18);
+    background: radial-gradient(ellipse at 30% 50%, #0d1628, #060912 70%);
+    overflow: hidden;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        inset 0 0 60px rgba(127, 212, 255, 0.05);
+}
+
+#plumeCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cell-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba(191, 233, 255, 0.55);
+    border-style: solid;
+    border-width: 0;
+}
+
+.cell-corner.tl { top: 12px; left: 12px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.cell-corner.tr { top: 12px; right: 12px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.cell-corner.bl { bottom: 12px; left: 12px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.cell-corner.br { bottom: 12px; right: 12px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.cell-hud {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(191, 233, 255, 0.75);
+}
+
+.cell-hud.top {
+    top: 18px;
+    left: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cell-hud.top i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--plasma);
+    box-shadow: 0 0 8px var(--plasma);
+    animation: blink 1.4s infinite;
+}
+
+.cell-hud.bottom {
+    bottom: 18px;
+    left: 36px;
+    right: 36px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+}
+
+.cell-hud.bottom b {
+    color: var(--burn2);
+    font-weight: 500;
+}
+
+@keyframes blink {
+    50% { opacity: 0.25; }
 }
 
 .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
-    margin-top: 64px;
-    max-width: 900px;
+    margin-top: 56px;
     position: relative;
-    z-index: 7;
+    z-index: 2;
 }
 
 .stat {
+    position: relative;
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 18px 20px;
-    background: rgba(8, 22, 38, 0.6);
+    background: var(--panel);
     backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+.stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--grad-burn);
 }
 
 .stat strong {
     display: block;
-    font-size: 28px;
+    font-family: var(--font-head);
+    font-size: clamp(19px, 5.2vw, 28px);
+    overflow-wrap: anywhere;
     line-height: 1.1;
-    color: var(--accent2);
+    color: var(--text);
 }
 
-.stat span {
+.stat > span {
     font-size: 12.5px;
     color: var(--muted);
+}
+
+/* =========================================================
+   CARDS (shared)
+========================================================= */
+.card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(20, 28, 48, 0.85), rgba(9, 13, 24, 0.75));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+    margin-bottom: 14px;
 }
 
 /* =========================================================
@@ -574,19 +959,6 @@ section {
     font-weight: 600;
 }
 
-.card {
-    background: linear-gradient(145deg, rgba(15, 34, 56, 0.82), rgba(7, 18, 31, 0.68));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
-}
-
-.card h3 {
-    margin-bottom: 14px;
-}
-
 .info {
     display: flex;
     justify-content: space-between;
@@ -602,6 +974,11 @@ section {
 
 .info span:first-child {
     color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding-top: 2px;
 }
 
 .info span:last-child {
@@ -609,11 +986,24 @@ section {
 }
 
 /* =========================================================
-   EXPERIENCE
+   EXPERIENCE TIMELINE
 ========================================================= */
 .timeline {
-    border-left: 1px solid var(--border);
+    position: relative;
     margin-left: 10px;
+    border-left: 1px solid var(--border);
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 1px;
+    height: var(--tl-progress, 0%);
+    background: linear-gradient(180deg, var(--burn2), var(--burn), rgba(255, 90, 78, 0.2));
+    box-shadow: 0 0 10px rgba(255, 138, 61, 0.6);
+    transition: height 0.2s linear;
 }
 
 .timeline-item {
@@ -628,13 +1018,14 @@ section {
 .timeline-item::before {
     content: "";
     position: absolute;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-    left: -5px;
+    width: 11px;
+    height: 11px;
+    left: -6px;
     top: 9px;
-    box-shadow: 0 0 15px rgba(85, 184, 255, 0.65);
+    transform: rotate(45deg);
+    background: var(--bg);
+    border: 1.5px solid var(--ice);
+    box-shadow: 0 0 12px rgba(127, 212, 255, 0.55);
 }
 
 .timeline-head {
@@ -650,14 +1041,15 @@ section {
 }
 
 .timeline-item .company {
-    color: var(--accent);
+    color: var(--burn2);
     margin-top: 2px;
+    font-weight: 500;
 }
 
 .timeline-item .date {
     color: var(--muted);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -670,6 +1062,10 @@ section {
     margin-bottom: 5px;
 }
 
+.timeline-item li::marker {
+    color: var(--ice);
+}
+
 .timeline-item li strong {
     color: var(--text);
     font-weight: 600;
@@ -679,7 +1075,7 @@ section {
    PROJECTS
 ========================================================= */
 .projects {
-    background: linear-gradient(180deg, transparent, rgba(6, 18, 31, 0.72), transparent);
+    background: linear-gradient(180deg, transparent, rgba(12, 18, 32, 0.7), transparent);
 }
 
 .filters {
@@ -690,8 +1086,9 @@ section {
 }
 
 .filter {
-    font-family: inherit;
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.5px;
     color: var(--muted);
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border);
@@ -703,14 +1100,14 @@ section {
 
 .filter:hover {
     color: var(--text);
-    border-color: rgba(85, 184, 255, 0.45);
+    border-color: rgba(127, 212, 255, 0.45);
 }
 
 .filter.active {
-    color: #03101c;
-    background: var(--accent);
-    border-color: var(--accent);
-    font-weight: 700;
+    color: #1a0d03;
+    background: var(--grad-burn);
+    border-color: transparent;
+    font-weight: 600;
 }
 
 .project-grid {
@@ -724,26 +1121,37 @@ section {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background: rgba(8, 22, 38, 0.82);
+    background: linear-gradient(170deg, rgba(18, 26, 44, 0.9), rgba(9, 13, 24, 0.9));
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    backdrop-filter: blur(12px);
-    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    transition: transform 0.4s cubic-bezier(.2, .7, .2, 1), border-color 0.4s, box-shadow 0.4s;
     cursor: pointer;
-    text-align: left;
-    color: inherit;
-    font: inherit;
+}
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--grad-burn);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(.2, .7, .2, 1);
+    box-shadow: 0 0 14px rgba(255, 138, 61, 0.9);
 }
 
 .project-card:hover,
 .project-card:focus-visible {
     transform: translateY(-8px);
-    border-color: rgba(85, 184, 255, 0.5);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    border-color: var(--border-hot);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 138, 61, 0.08);
 }
 
-.project-card.featured {
-    grid-column: span 2;
+.project-card:hover::after,
+.project-card:focus-visible::after {
+    transform: scaleX(1);
 }
 
 .project-card.hidden {
@@ -754,19 +1162,15 @@ section {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: #0b1626;
+    background: #0b1222;
     border-bottom: 1px solid var(--border);
-}
-
-.project-card.featured .thumb {
-    aspect-ratio: 21 / 9;
 }
 
 .thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s;
+    transition: transform 0.7s cubic-bezier(.2, .7, .2, 1);
 }
 
 .thumb.light {
@@ -779,7 +1183,7 @@ section {
 }
 
 .project-card:hover .thumb img {
-    transform: scale(1.05);
+    transform: scale(1.06);
 }
 
 .thumb svg {
@@ -791,33 +1195,35 @@ section {
     position: absolute;
     top: 12px;
     left: 12px;
-    font-size: 11px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
     letter-spacing: 1px;
     text-transform: uppercase;
     padding: 4px 10px;
     border-radius: 20px;
-    background: rgba(3, 9, 20, 0.8);
-    border: 1px solid rgba(85, 184, 255, 0.4);
-    color: var(--accent2);
+    background: rgba(5, 7, 13, 0.82);
+    border: 1px solid rgba(127, 212, 255, 0.4);
+    color: var(--ice2);
     backdrop-filter: blur(6px);
 }
 
 .badge.live {
-    border-color: rgba(61, 220, 151, 0.5);
-    color: #3ddc97;
+    border-color: rgba(255, 138, 61, 0.6);
+    color: var(--burn2);
 }
 
 .project-body {
-    padding: 24px 24px 26px;
+    padding: 22px 24px 24px;
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
 .project-meta {
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 1.5px;
+    color: var(--ice);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     margin-bottom: 8px;
 }
@@ -836,8 +1242,8 @@ section {
 
 .highlight {
     display: inline-block;
-    color: var(--warm);
-    font-weight: 700;
+    color: var(--burn2);
+    font-weight: 600;
     font-size: 13px;
     margin-bottom: 14px;
 }
@@ -850,18 +1256,24 @@ section {
 }
 
 .tag {
-    padding: 4px 10px;
+    padding: 3px 10px;
     border: 1px solid var(--border);
     border-radius: 20px;
-    color: var(--accent2);
+    color: var(--ice2);
     font-size: 11px;
+    background: rgba(127, 212, 255, 0.04);
 }
 
 .more {
     margin-top: 16px;
     font-size: 13px;
-    color: var(--accent);
+    color: var(--burn2);
     font-weight: 600;
+    transition: letter-spacing 0.3s;
+}
+
+.project-card:hover .more {
+    letter-spacing: 0.6px;
 }
 
 .project-details {
@@ -879,7 +1291,7 @@ section {
     align-items: flex-start;
     justify-content: center;
     padding: 40px 20px;
-    background: rgba(1, 5, 12, 0.82);
+    background: rgba(2, 4, 9, 0.85);
     backdrop-filter: blur(8px);
     overflow-y: auto;
 }
@@ -891,16 +1303,28 @@ section {
 .modal-box {
     position: relative;
     width: 100%;
-    max-width: 920px;
-    background: linear-gradient(160deg, #0b1b2e, #06111f);
-    border: 1px solid rgba(85, 184, 255, 0.25);
+    max-width: 940px;
+    background: linear-gradient(160deg, #111a2d, #080c16);
+    border: 1px solid rgba(255, 138, 61, 0.28);
     border-radius: 16px;
     padding: 38px;
-    animation: modalIn 0.35s ease;
+    animation: modalIn 0.4s cubic-bezier(.2, .7, .2, 1);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+
+.modal-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 30px;
+    right: 30px;
+    height: 2px;
+    background: var(--grad-burn);
+    box-shadow: 0 0 16px rgba(255, 138, 61, 0.8);
 }
 
 @keyframes modalIn {
-    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
     to { opacity: 1; transform: none; }
 }
 
@@ -919,8 +1343,8 @@ section {
 }
 
 .modal-close:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--burn);
+    color: var(--burn2);
 }
 
 .modal-box h3 {
@@ -935,9 +1359,12 @@ section {
 
 .modal-box h4 {
     margin: 24px 0 10px;
-    font-size: 15px;
-    color: var(--accent2);
-    letter-spacing: 0.5px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--burn2);
 }
 
 .modal-box p,
@@ -952,6 +1379,10 @@ section {
 
 .modal-box li {
     margin-bottom: 6px;
+}
+
+.modal-box li::marker {
+    color: var(--ice);
 }
 
 .modal-box li strong {
@@ -974,9 +1405,13 @@ section {
 
 .kpi strong {
     display: block;
+    font-family: var(--font-head);
     font-size: 22px;
-    color: var(--accent2);
     line-height: 1.2;
+    background: var(--grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .kpi span {
@@ -999,7 +1434,7 @@ section {
 }
 
 .gallery figure.dark {
-    background: #0b1626;
+    background: #0b1222;
 }
 
 .gallery img {
@@ -1011,7 +1446,7 @@ section {
 .gallery figcaption {
     font-size: 12px;
     color: var(--muted);
-    background: #08141f;
+    background: #0a0f1c;
     padding: 8px 12px;
 }
 
@@ -1035,11 +1470,10 @@ section {
 .skill-card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(145deg, rgba(15, 32, 53, 0.75), rgba(7, 17, 30, 0.75));
+    background: linear-gradient(160deg, rgba(20, 28, 48, 0.8), rgba(9, 13, 24, 0.8));
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 26px;
-    backdrop-filter: blur(10px);
     transition: transform 0.35s, border-color 0.35s;
 }
 
@@ -1050,13 +1484,13 @@ section {
     left: -100%;
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    transition: 0.6s;
+    background: linear-gradient(90deg, transparent, var(--burn2), transparent);
+    transition: 0.7s;
 }
 
 .skill-card:hover {
-    transform: translateY(-7px);
-    border-color: rgba(85, 184, 255, 0.45);
+    transform: translateY(-6px);
+    border-color: rgba(127, 212, 255, 0.35);
 }
 
 .skill-card:hover::before {
@@ -1064,9 +1498,21 @@ section {
 }
 
 .skill-card h3 {
-    color: var(--accent);
+    color: var(--text);
     margin-bottom: 14px;
     font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-card h3::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: var(--grad-burn);
+    box-shadow: 0 0 8px rgba(255, 138, 61, 0.8);
 }
 
 .chips {
@@ -1079,9 +1525,15 @@ section {
     font-size: 12.5px;
     padding: 5px 11px;
     border-radius: 6px;
-    background: rgba(85, 184, 255, 0.08);
-    border: 1px solid rgba(85, 184, 255, 0.18);
+    background: rgba(127, 212, 255, 0.06);
+    border: 1px solid rgba(127, 212, 255, 0.16);
     color: var(--text);
+    transition: border-color 0.25s, background 0.25s;
+}
+
+.chip:hover {
+    border-color: var(--border-hot);
+    background: rgba(255, 138, 61, 0.08);
 }
 
 /* =========================================================
@@ -1094,9 +1546,10 @@ section {
 }
 
 .edu-card .year {
+    font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 2px;
-    color: var(--accent);
+    color: var(--ice);
     text-transform: uppercase;
 }
 
@@ -1113,8 +1566,8 @@ section {
     display: inline-block;
     margin-top: 14px;
     font-weight: 700;
-    color: var(--accent2);
-    border: 1px solid rgba(85, 184, 255, 0.3);
+    color: var(--burn2);
+    border: 1px solid var(--border-hot);
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 13px;
@@ -1143,8 +1596,8 @@ section {
 }
 
 .extras li::before {
-    content: "→ ";
-    color: var(--accent);
+    content: "▸ ";
+    color: var(--burn2);
 }
 
 /* =========================================================
@@ -1172,12 +1625,12 @@ section {
 .resume-points li::before {
     content: "";
     position: absolute;
-    left: 4px;
-    top: 17px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
+    left: 5px;
+    top: 18px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border: 1.5px solid var(--burn2);
 }
 
 .resume-actions {
@@ -1187,11 +1640,11 @@ section {
 }
 
 .resume-frame {
-    border: 1px solid rgba(85, 184, 255, 0.25);
+    border: 1px solid rgba(255, 138, 61, 0.25);
     border-radius: var(--radius);
     overflow: hidden;
-    background: #0b1626;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    background: #0b1222;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
     aspect-ratio: 1 / 1.3;
 }
 
@@ -1209,11 +1662,15 @@ section {
 }
 
 /* =========================================================
-   CONTACT
+   CONTACT + LAUNCH PAD
 ========================================================= */
 .contact {
     text-align: center;
     padding-bottom: 120px;
+}
+
+.contact .section-label::after {
+    display: none;
 }
 
 .contact .section-intro {
@@ -1227,6 +1684,122 @@ section {
     flex-wrap: wrap;
 }
 
+.launch-pad {
+    position: relative;
+    width: 220px;
+    height: 230px;
+    margin: 0 auto 26px;
+    cursor: pointer;
+}
+
+.launch-rocket {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    width: 34px;
+    height: 84px;
+    margin-left: -17px;
+    z-index: 3;
+    transition: transform 2.6s cubic-bezier(.55, 0, .75, .3), opacity 0.6s 2.1s;
+}
+
+.launch-rocket svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 8px rgba(127, 212, 255, 0.35));
+}
+
+.launch-flame {
+    position: absolute;
+    left: 50%;
+    top: 74px;
+    width: 14px;
+    height: 0;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+    background: linear-gradient(180deg, #fff, #ffd27a 25%, #ff8a3d 55%, rgba(255, 90, 78, 0));
+    filter: blur(0.8px);
+    transition: height 0.5s;
+}
+
+.launch-pad.ignite .launch-flame {
+    height: 40px;
+    animation: flicker 0.07s infinite alternate;
+}
+
+.launch-pad.liftoff .launch-flame {
+    height: 70px;
+}
+
+.launch-pad.liftoff .launch-rocket {
+    transform: translateY(-520px);
+    opacity: 0;
+}
+
+.pad-base {
+    position: absolute;
+    left: 30px;
+    right: 30px;
+    bottom: 26px;
+    height: 8px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #1c2538, #3a4760, #1c2538);
+}
+
+.pad-tower {
+    position: absolute;
+    left: 58px;
+    bottom: 34px;
+    width: 10px;
+    height: 110px;
+    background: repeating-linear-gradient(45deg, rgba(147, 161, 184, 0.5) 0 2px, transparent 2px 9px);
+    border-left: 1.5px solid rgba(147, 161, 184, 0.6);
+    border-right: 1.5px solid rgba(147, 161, 184, 0.6);
+}
+
+.smoke {
+    position: absolute;
+    bottom: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(220, 228, 240, 0.55), rgba(220, 228, 240, 0) 70%);
+    opacity: 0;
+    z-index: 2;
+}
+
+.launch-pad.ignite .smoke {
+    animation: smokePuff 2.4s ease-out forwards;
+}
+
+.smoke.s1 { left: 60px; --dx: -70px; animation-delay: 0.1s !important; }
+.smoke.s2 { left: 120px; --dx: 70px; animation-delay: 0.25s !important; }
+.smoke.s3 { left: 80px; --dx: -40px; animation-delay: 0.5s !important; }
+.smoke.s4 { left: 100px; --dx: 40px; animation-delay: 0.7s !important; }
+
+@keyframes smokePuff {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+    20% { opacity: 0.9; }
+    100% { opacity: 0; transform: translate(var(--dx), -20px) scale(3.2); }
+}
+
+.launch-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.launch-hint b {
+    color: var(--burn2);
+    font-weight: 500;
+}
+
 /* =========================================================
    FOOTER
 ========================================================= */
@@ -1236,7 +1809,15 @@ footer {
     text-align: center;
     color: var(--muted);
     font-size: 13px;
-    background: rgba(2, 7, 14, 0.65);
+    background: rgba(3, 5, 10, 0.7);
+}
+
+footer .mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: rgba(147, 161, 184, 0.7);
+    margin-top: 4px;
 }
 
 .to-top {
@@ -1247,9 +1828,9 @@ footer {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    border: 1px solid rgba(85, 184, 255, 0.4);
-    background: rgba(3, 9, 20, 0.85);
-    color: var(--accent);
+    border: 1px solid var(--border-hot);
+    background: rgba(5, 7, 13, 0.85);
+    color: var(--burn2);
     display: grid;
     place-items: center;
     opacity: 0;
@@ -1269,7 +1850,17 @@ footer {
 /* =========================================================
    RESPONSIVE
 ========================================================= */
+@media (max-width: 1260px) {
+    .flight-track {
+        display: none;
+    }
+}
+
 @media (max-width: 1000px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
     .project-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1298,7 +1889,7 @@ footer {
         align-items: stretch;
         gap: 0;
         padding: 10px 20px 20px;
-        background: rgba(3, 9, 20, 0.97);
+        background: rgba(5, 7, 13, 0.97);
         border-bottom: 1px solid var(--border);
         display: none;
     }
@@ -1328,26 +1919,31 @@ footer {
 }
 
 @media (max-width: 800px) {
-    .hero-name-bg {
-        font-size: 22vw;
-        letter-spacing: -4px;
-    }
-
     section {
         padding: 85px 20px;
     }
 
     .hero {
-        padding-top: 110px;
+        padding-top: 100px;
     }
 
     .hero h1 {
-        letter-spacing: -2px;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-name-bg {
+        font-size: 24vw;
+        letter-spacing: -3px;
+        top: 20%;
     }
 
     .stats {
         grid-template-columns: repeat(2, 1fr);
-        margin-top: 44px;
+        margin-top: 36px;
+    }
+
+    .cell-hud.bottom span:last-child {
+        display: none;
     }
 
     .about-grid,
@@ -1359,14 +1955,6 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .project-card.featured {
-        grid-column: auto;
-    }
-
-    .project-card.featured .thumb {
-        aspect-ratio: 16 / 9;
-    }
-
     .gallery .wide {
         grid-column: auto;
     }
@@ -1376,20 +1964,26 @@ footer {
     }
 
     #fighterJet {
+        width: 200px;
+        height: 88px;
+    }
+
+    #fighterJet .jet-flame {
+        left: -40px;
+        top: 37px;
+        width: 60px;
+        height: 14px;
+    }
+
+    #fighterJet .jet-diamonds,
+    #fighterJet .vapor-cone,
+    #fighterJet .mach-tag {
+        display: none;
+    }
+
+    .mach-line {
+        top: 43px;
         width: 260px;
-        height: 120px;
-    }
-
-    .jet-exhaust {
-        width: 80px;
-        left: -65px;
-        top: 51px;
-    }
-
-    .contrail {
-        width: 220px;
-        left: -190px;
-        top: 57px;
     }
 }
 
@@ -1406,7 +2000,6 @@ footer {
         transition-duration: 0.001ms !important;
     }
 
-    #spaceCanvas,
     #fighterJet {
         display: none;
     }
@@ -1420,11 +2013,13 @@ footer {
 @media print {
     nav,
     #spaceCanvas,
-    .space-grid,
-    .aerospace-glow,
+    .bg-grid,
     #fighterJet,
+    .flight-track,
     .to-top,
-    .resume-frame {
+    .resume-frame,
+    .test-cell,
+    .launch-pad {
         display: none !important;
     }
 }
@@ -1435,13 +2030,16 @@ footer {
 
 <!-- BACKGROUND -->
 <canvas id="spaceCanvas" aria-hidden="true"></canvas>
-<div class="space-grid" aria-hidden="true"></div>
-<div class="aerospace-glow" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
 
-<!-- FIGHTER JET -->
+<!-- FLY-BY JET (supersonic, with Mach cone) -->
 <div id="fighterJet" aria-hidden="true">
-    <div class="jet-exhaust"></div>
-    <div class="contrail"></div>
+    <div class="mach-line up"></div>
+    <div class="mach-line down"></div>
+    <div class="vapor-cone"></div>
+    <div class="jet-flame"></div>
+    <div class="jet-diamonds"></div>
+    <span class="mach-tag">M 1.6</span>
     <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">
         <path class="jet-body" d="M15 70 L215 58 L300 70 L215 82 L15 70 Z"/>
         <path class="jet-body" d="M205 58 L315 70 L205 82 Z"/>
@@ -1462,7 +2060,21 @@ footer {
 <!-- NAVIGATION -->
 <nav id="navbar">
     <div class="nav-container">
-        <a href="#top" class="logo">AERO<span>HAN</span></a>
+        <a href="#top" class="logo" aria-label="AEROHAN home">
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                    <linearGradient id="logoBurn" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#ffc65c"/>
+                        <stop offset="1" stop-color="#ff5a4e"/>
+                    </linearGradient>
+                </defs>
+                <path d="M32 4 C41 13 43 27 41 40 L23 40 C21 27 23 13 32 4 Z" fill="#e9f1fb"/>
+                <path d="M23 34 L14 46 L23 43 Z M41 34 L50 46 L41 43 Z" fill="#93a1b8"/>
+                <path d="M25 42 L32 60 L39 42 Z" fill="url(#logoBurn)"/>
+                <circle cx="32" cy="20" r="4" fill="#7fd4ff"/>
+            </svg>
+            <span class="logo-text">AERO<span>HAN</span></span>
+        </a>
 
         <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
             <span></span>
@@ -1481,6 +2093,25 @@ footer {
     <div class="scroll-progress"></div>
 </nav>
 
+<!-- FLIGHT TRACK: rocket climbs as you scroll -->
+<div class="flight-track" aria-hidden="true">
+    <div class="track-line"></div>
+    <div class="track-fill"></div>
+    <div class="track-rocket">
+        <svg viewBox="0 0 16 32">
+            <path d="M8 0 C12 5 12.5 12 12 22 L4 22 C3.5 12 4 5 8 0 Z" fill="#e9f1fb"/>
+            <path d="M4 17 L0.5 25 L4 23 Z M12 17 L15.5 25 L12 23 Z" fill="#93a1b8"/>
+            <rect x="5" y="22" width="6" height="3" rx="1" fill="#5a6780"/>
+            <circle cx="8" cy="9" r="1.8" fill="#7fd4ff"/>
+        </svg>
+        <span class="flame"></span>
+    </div>
+    <div class="track-readout">
+        ALT <b id="altReadout">0</b> km<br>
+        MACH <b id="machReadout">0.0</b>
+    </div>
+</div>
+
 <main id="top">
 
 <!-- =======================================================
@@ -1491,35 +2122,54 @@ footer {
 
         <div class="hero-name-bg" aria-hidden="true">AEROHAN</div>
 
-        <div class="hero-status">
-            <span class="pulse"></span>
-            Open to CFD / aerothermal / propulsion roles — graduating 2027
-        </div>
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="hero-status">
+                    <span class="pulse"></span>
+                    Open to CFD / aerothermal / propulsion roles — graduating 2027
+                </div>
 
-        <div class="hero-tag">
-            Aerospace Engineer • CFD • Aeroacoustics • Propulsion
-        </div>
+                <div class="hero-tag">
+                    Aerospace Engineer <b>◆</b> CFD <b>◆</b> Aeroacoustics <b>◆</b> Propulsion
+                </div>
 
-        <h1>I'm Rohan Salunkhe<span>.</span></h1>
+                <h1>I'm Rohan<br><span class="grad">Salunkhe.</span></h1>
 
-        <p class="hero-subtitle">
-            M.Tech Aerospace Engineering at IIT Kharagpur. I use simulation to understand
-            <span class="rotator" id="rotator">supersonic jet noise</span>
-            — from LES on supercomputers to turbopump and gas-turbine analysis.
-        </p>
+                <p class="hero-subtitle">
+                    M.Tech Aerospace Engineering at IIT Kharagpur. I use simulation to understand
+                    <span class="rotator" id="rotator">supersonic jet noise</span>
+                    — from LES on supercomputers to turbopump and gas-turbine analysis.
+                </p>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View My Projects</a>
-            <a href="assets/Rohan_Salunkhe_Resume.pdf" class="btn btn-outline" download>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-                Download Resume
-            </a>
-            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Projects</a>
+                    <a href="assets/Rohan_Salunkhe_Resume.pdf" class="btn btn-outline" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+                        Download Resume
+                    </a>
+                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="test-cell">
+                    <canvas id="plumeCanvas" aria-label="Animated visualization of an under-expanded supersonic jet with shock diamonds"></canvas>
+                    <span class="cell-corner tl"></span>
+                    <span class="cell-corner tr"></span>
+                    <span class="cell-corner bl"></span>
+                    <span class="cell-corner br"></span>
+                    <div class="cell-hud top"><i></i>Live · exhaust visualization</div>
+                    <div class="cell-hud bottom">
+                        <span>Under-expanded jet · <b>shock cells</b></span>
+                        <span>Screech feedback ↺</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="stats">
-            <div class="stat"><strong>8.96</strong><span>M.Tech CGPA, IIT Kharagpur</span></div>
-            <div class="stat"><strong>1 yr</strong><span>Industry experience, Atlas Copco</span></div>
+            <div class="stat"><strong><span class="count" data-to="8.96" data-dec="2">8.96</span></strong><span>M.Tech CGPA, IIT Kharagpur</span></div>
+            <div class="stat"><strong><span class="count" data-to="1" data-dec="0">1</span> yr</strong><span>Industry experience, Atlas Copco</span></div>
             <div class="stat"><strong>ISRO</strong><span>Research intern, LPSC</span></div>
             <div class="stat"><strong>Compressors</strong><span>CNG, screw &amp; piston — Atlas Copco</span></div>
         </div>
@@ -1532,7 +2182,7 @@ footer {
 ======================================================= -->
 <section id="about">
     <div class="container">
-        <div class="section-label">01 — About Me</div>
+        <div class="section-label"><span class="lbl-num">01</span> About Me</div>
         <h2 class="section-title reveal">Simulation-driven aerospace engineering.</h2>
 
         <div class="about-grid">
@@ -1568,12 +2218,26 @@ footer {
     </div>
 </section>
 
+<div class="shock-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <linearGradient id="dv1" x1="0" x2="1">
+                <stop offset="0" stop-color="#7fd4ff" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#7fd4ff" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <path class="flow" d="M0 20 H540 M660 20 H1200" stroke="url(#dv1)" stroke-width="1"/>
+        <path d="M546 20 L560 12 L574 20 L560 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.9" stroke-width="1.2"/><path d="M586 20 L600 12 L614 20 L600 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.6" stroke-width="1.2"/><path d="M626 20 L640 12 L654 20 L640 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.35" stroke-width="1.2"/>
+    </svg>
+</div>
+
 <!-- =======================================================
      EXPERIENCE
 ======================================================= -->
 <section id="experience">
     <div class="container">
-        <div class="section-label">02 — Experience</div>
+        <div class="section-label"><span class="lbl-num">02</span> Experience</div>
         <h2 class="section-title reveal">My engineering journey.</h2>
         <p class="section-intro reveal">Research, industry and teaching.</p>
 
@@ -1632,12 +2296,26 @@ footer {
     </div>
 </section>
 
+<div class="shock-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <linearGradient id="dv2" x1="0" x2="1">
+                <stop offset="0" stop-color="#7fd4ff" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#7fd4ff" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <path class="flow" d="M0 20 H540 M660 20 H1200" stroke="url(#dv2)" stroke-width="1"/>
+        <path d="M546 20 L560 12 L574 20 L560 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.9" stroke-width="1.2"/><path d="M586 20 L600 12 L614 20 L600 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.6" stroke-width="1.2"/><path d="M626 20 L640 12 L654 20 L640 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.35" stroke-width="1.2"/>
+    </svg>
+</div>
+
 <!-- =======================================================
      PROJECTS
 ======================================================= -->
 <section id="projects" class="projects">
     <div class="container">
-        <div class="section-label">03 — Projects</div>
+        <div class="section-label"><span class="lbl-num">03</span> Projects</div>
         <h2 class="section-title reveal">Selected engineering work.</h2>
         <p class="section-intro reveal">Click any project for methods, key results and figures.</p>
 
@@ -2154,12 +2832,26 @@ footer {
     </div>
 </section>
 
+<div class="shock-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <linearGradient id="dv3" x1="0" x2="1">
+                <stop offset="0" stop-color="#7fd4ff" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#7fd4ff" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <path class="flow" d="M0 20 H540 M660 20 H1200" stroke="url(#dv3)" stroke-width="1"/>
+        <path d="M546 20 L560 12 L574 20 L560 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.9" stroke-width="1.2"/><path d="M586 20 L600 12 L614 20 L600 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.6" stroke-width="1.2"/><path d="M626 20 L640 12 L654 20 L640 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.35" stroke-width="1.2"/>
+    </svg>
+</div>
+
 <!-- =======================================================
      SKILLS
 ======================================================= -->
 <section id="skills">
     <div class="container">
-        <div class="section-label">04 — Technical Skills</div>
+        <div class="section-label"><span class="lbl-num">04</span> Technical Skills</div>
         <h2 class="section-title reveal">Tools &amp; expertise.</h2>
         <p class="section-intro reveal">What I use day to day, grouped by discipline.</p>
 
@@ -2230,12 +2922,26 @@ footer {
     </div>
 </section>
 
+<div class="shock-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <linearGradient id="dv4" x1="0" x2="1">
+                <stop offset="0" stop-color="#7fd4ff" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#7fd4ff" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <path class="flow" d="M0 20 H540 M660 20 H1200" stroke="url(#dv4)" stroke-width="1"/>
+        <path d="M546 20 L560 12 L574 20 L560 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.9" stroke-width="1.2"/><path d="M586 20 L600 12 L614 20 L600 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.6" stroke-width="1.2"/><path d="M626 20 L640 12 L654 20 L640 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.35" stroke-width="1.2"/>
+    </svg>
+</div>
+
 <!-- =======================================================
      EDUCATION
 ======================================================= -->
 <section id="education">
     <div class="container">
-        <div class="section-label">05 — Education</div>
+        <div class="section-label"><span class="lbl-num">05</span> Education</div>
         <h2 class="section-title reveal">Academic background.</h2>
         <p class="section-intro reveal">Mechanical engineering foundations, aerospace specialization.</p>
 
@@ -2288,12 +2994,26 @@ footer {
     </div>
 </section>
 
+<div class="shock-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <linearGradient id="dv5" x1="0" x2="1">
+                <stop offset="0" stop-color="#7fd4ff" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#7fd4ff" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <path class="flow" d="M0 20 H540 M660 20 H1200" stroke="url(#dv5)" stroke-width="1"/>
+        <path d="M546 20 L560 12 L574 20 L560 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.9" stroke-width="1.2"/><path d="M586 20 L600 12 L614 20 L600 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.6" stroke-width="1.2"/><path d="M626 20 L640 12 L654 20 L640 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.35" stroke-width="1.2"/>
+    </svg>
+</div>
+
 <!-- =======================================================
      RESUME
 ======================================================= -->
 <section id="resume" class="projects">
     <div class="container">
-        <div class="section-label">06 — Resume</div>
+        <div class="section-label"><span class="lbl-num">06</span> Resume</div>
         <h2 class="section-title reveal">My resume.</h2>
 
         <div class="resume-wrap">
@@ -2334,12 +3054,48 @@ footer {
     </div>
 </section>
 
+<div class="shock-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid meet">
+        <defs>
+            <linearGradient id="dv6" x1="0" x2="1">
+                <stop offset="0" stop-color="#7fd4ff" stop-opacity="0"/>
+                <stop offset="0.5" stop-color="#7fd4ff" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <path class="flow" d="M0 20 H540 M660 20 H1200" stroke="url(#dv6)" stroke-width="1"/>
+        <path d="M546 20 L560 12 L574 20 L560 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.9" stroke-width="1.2"/><path d="M586 20 L600 12 L614 20 L600 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.6" stroke-width="1.2"/><path d="M626 20 L640 12 L654 20 L640 28 Z" fill="none" stroke="#ffb547" stroke-opacity="0.35" stroke-width="1.2"/>
+    </svg>
+</div>
+
 <!-- =======================================================
      CONTACT
 ======================================================= -->
 <section id="contact" class="contact">
     <div class="container">
-        <div class="section-label">07 — Contact</div>
+
+        <div class="launch-pad" id="launchPad" title="Click to relaunch">
+            <div class="pad-tower"></div>
+            <div class="launch-rocket">
+                <svg viewBox="0 0 34 84" aria-hidden="true">
+                    <path d="M17 0 C27 12 28 32 27 62 L7 62 C6 32 7 12 17 0 Z" fill="#e9f1fb"/>
+                    <path d="M17 0 C22 6 24 12 25 18 L9 18 C10 12 12 6 17 0 Z" fill="#ff8a3d"/>
+                    <path d="M7 46 L0 70 L7 66 Z M27 46 L34 70 L27 66 Z" fill="#93a1b8"/>
+                    <rect x="11" y="62" width="12" height="8" rx="2" fill="#4b5872"/>
+                    <circle cx="17" cy="30" r="4.5" fill="#0b1222" stroke="#7fd4ff" stroke-width="2"/>
+                    <rect x="15.5" y="40" width="3" height="18" rx="1.5" fill="#c9d6e8"/>
+                </svg>
+                <div class="launch-flame"></div>
+            </div>
+            <div class="smoke s1"></div>
+            <div class="smoke s2"></div>
+            <div class="smoke s3"></div>
+            <div class="smoke s4"></div>
+            <div class="pad-base"></div>
+            <div class="launch-hint" id="launchHint">T-minus <b>—</b></div>
+        </div>
+
+        <div class="section-label"><span class="lbl-num">07</span> Contact</div>
         <h2 class="section-title reveal">Let's connect.</h2>
         <p class="section-intro reveal">
             I'm open to roles and collaborations in CFD, aeroacoustics, propulsion, turbomachinery and
@@ -2370,6 +3126,7 @@ footer {
 
 <footer>
     © <span id="year">2026</span> Rohan Salunkhe · Aerospace Engineering &amp; Computational Simulation
+    <div class="mono">DESIGNED FOR MACH &gt; 1 · IIT KHARAGPUR</div>
 </footer>
 
 <a href="#top" class="to-top" aria-label="Back to top">
@@ -2385,114 +3142,410 @@ footer {
 </div>
 
 <script>
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 /* =========================================================
-   PARTICLES
+   STAR STREAKS (flight through space)
 ========================================================= */
-const canvas = document.getElementById("spaceCanvas");
-const ctx = canvas.getContext("2d");
-let width = window.innerWidth;
-let height = window.innerHeight;
+(() => {
+    const canvas = document.getElementById("spaceCanvas");
+    const ctx = canvas.getContext("2d");
+    let w = 0;
+    let h = 0;
+    const stars = [];
 
-function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
-}
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+    resize();
+    window.addEventListener("resize", resize);
 
-const particles = [];
-const particleCount = window.innerWidth < 700 ? 45 : 90;
+    const count = w < 700 ? 70 : 150;
+    for (let i = 0; i < count; i++) {
+        stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            z: Math.random() * 0.9 + 0.1,
+            warm: Math.random() < 0.12
+        });
+    }
 
-for (let i = 0; i < particleCount; i++) {
-    particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: Math.random() * 1.8 + 0.3,
-        speed: Math.random() * 0.35 + 0.08,
-        opacity: Math.random() * 0.6 + 0.15
-    });
-}
+    let scrollBoost = 0;
+    let lastScroll = window.scrollY;
+    window.addEventListener("scroll", () => {
+        scrollBoost = Math.min(scrollBoost + Math.abs(window.scrollY - lastScroll) * 0.02, 6);
+        lastScroll = window.scrollY;
+    }, { passive: true });
 
-function animateParticles() {
-    ctx.clearRect(0, 0, width, height);
-    for (const p of particles) {
-        p.y -= p.speed;
-        if (p.y < -5) {
-            p.y = height + 5;
-            p.x = Math.random() * width;
+    function frame() {
+        ctx.clearRect(0, 0, w, h);
+        scrollBoost *= 0.94;
+        for (const s of stars) {
+            const speed = (0.25 + scrollBoost) * s.z;
+            s.x -= speed;
+            if (s.x < -20) {
+                s.x = w + 20;
+                s.y = Math.random() * h;
+            }
+            const len = 1 + speed * 6;
+            const alpha = 0.25 + s.z * 0.55;
+            ctx.strokeStyle = s.warm
+                ? `rgba(255, 181, 71, ${alpha * 0.8})`
+                : `rgba(191, 233, 255, ${alpha})`;
+            ctx.lineWidth = s.z * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(s.x + len, s.y);
+            ctx.stroke();
         }
+        if (!reduceMotion) {
+            requestAnimationFrame(frame);
+        }
+    }
+
+    frame();
+})();
+
+/* =========================================================
+   HERO: UNDER-EXPANDED SUPERSONIC JET (shock cells + screech)
+========================================================= */
+(() => {
+    const canvas = document.getElementById("plumeCanvas");
+    if (!canvas) {
+        return;
+    }
+    const ctx = canvas.getContext("2d");
+    let W = 0;
+    let H = 0;
+    let G = {};
+    const particles = [];
+    const rings = [];
+    let running = true;
+    let last = performance.now();
+    let ringTimer = 0;
+    let t = 0;
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth;
+        H = canvas.clientHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const R = H * 0.095;
+        G = {
+            cy: H * 0.5,
+            R: R,
+            xe: W * 0.2,
+            xt: W * 0.2 - R * 1.7,
+            xi: W * 0.2 - R * 3.4,
+            Ls: R * 2.5,
+            scale: W / 600
+        };
+    }
+
+    function envelope(x) {
+        const s = x - G.xe;
+        if (s < 0) {
+            return G.R;
+        }
+        const decay = Math.exp(-s / (G.Ls * 6));
+        return G.R * (1 + 0.18 * Math.abs(Math.sin(Math.PI * s / G.Ls)) * decay) + s * 0.06;
+    }
+
+    function drawBackground() {
+        ctx.fillStyle = "rgba(6, 9, 18, 1)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(127, 212, 255, 0.035)";
+        ctx.lineWidth = 1;
+        for (let y = 0; y < H; y += 22) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+        }
+    }
+
+    function drawNozzle() {
+        const { cy, R, xe, xt, xi } = G;
+        const wall = R * 0.35;
+        for (const sign of [-1, 1]) {
+            const grad = ctx.createLinearGradient(0, cy + sign * R * 0.7, 0, cy + sign * R * 2.4);
+            grad.addColorStop(0, "#5d6a80");
+            grad.addColorStop(0.45, "#2c3547");
+            grad.addColorStop(1, "#141a27");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(-5, cy + sign * R * 1.45);
+            ctx.lineTo(xi, cy + sign * R * 1.45);
+            ctx.quadraticCurveTo((xi + xt) / 2, cy + sign * R * 1.45, xt, cy + sign * R * 0.78);
+            ctx.lineTo(xe, cy + sign * R);
+            ctx.lineTo(xe, cy + sign * (R + wall));
+            ctx.lineTo(xt, cy + sign * (R * 0.78 + wall + R * 0.45));
+            ctx.lineTo(xi, cy + sign * (R * 1.45 + wall + R * 0.25));
+            ctx.lineTo(-5, cy + sign * (R * 1.45 + wall + R * 0.25));
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "rgba(191, 233, 255, 0.35)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(xi, cy + sign * R * 1.45);
+            ctx.quadraticCurveTo((xi + xt) / 2, cy + sign * R * 1.45, xt, cy + sign * R * 0.78);
+            ctx.lineTo(xe, cy + sign * R);
+            ctx.stroke();
+        }
+        const inner = ctx.createLinearGradient(xi, 0, xe, 0);
+        inner.addColorStop(0, "rgba(255, 110, 50, 0.08)");
+        inner.addColorStop(1, "rgba(255, 200, 120, 0.55)");
+        ctx.fillStyle = inner;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(125, 211, 252, ${p.opacity})`;
+        ctx.moveTo(xi, cy - R * 1.45);
+        ctx.quadraticCurveTo((xi + xt) / 2, cy - R * 1.45, xt, cy - R * 0.78);
+        ctx.lineTo(xe, cy - R);
+        ctx.lineTo(xe, cy + R);
+        ctx.lineTo(xt, cy + R * 0.78);
+        ctx.quadraticCurveTo((xi + xt) / 2, cy + R * 1.45, xi, cy + R * 1.45);
+        ctx.closePath();
         ctx.fill();
     }
-    requestAnimationFrame(animateParticles);
-}
 
-animateParticles();
+    function drawPlume() {
+        const { cy, xe, Ls, R } = G;
+        ctx.globalCompositeOperation = "lighter";
+
+        // plume body
+        const body = ctx.createLinearGradient(xe, 0, W, 0);
+        body.addColorStop(0, "rgba(255, 214, 150, 0.42)");
+        body.addColorStop(0.3, "rgba(255, 138, 61, 0.22)");
+        body.addColorStop(0.7, "rgba(255, 90, 78, 0.08)");
+        body.addColorStop(1, "rgba(255, 90, 78, 0)");
+        ctx.fillStyle = body;
+        ctx.beginPath();
+        ctx.moveTo(xe, cy - R);
+        for (let x = xe; x <= W; x += 4) {
+            ctx.lineTo(x, cy - envelope(x));
+        }
+        for (let x = W; x >= xe; x -= 4) {
+            ctx.lineTo(x, cy + envelope(x));
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // shock-cell (diamond) structure
+        for (let i = 0; i < 8; i++) {
+            const x0 = xe + i * Ls;
+            const decay = Math.exp(-i / 3.2);
+            const flick = 0.75 + 0.25 * Math.sin(t * 9 + i * 1.7);
+            const r0 = envelope(x0) * 0.92;
+            const r1 = envelope(x0 + Ls) * 0.92;
+            ctx.strokeStyle = `rgba(191, 233, 255, ${0.55 * decay * flick})`;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(x0, cy - r0);
+            ctx.lineTo(x0 + Ls / 2, cy);
+            ctx.lineTo(x0 + Ls, cy - r1);
+            ctx.moveTo(x0, cy + r0);
+            ctx.lineTo(x0 + Ls / 2, cy);
+            ctx.lineTo(x0 + Ls, cy + r1);
+            ctx.stroke();
+
+            const nx = x0 + Ls / 2;
+            const gr = R * 0.85 * (0.5 + decay);
+            const glow = ctx.createRadialGradient(nx, cy, 0, nx, cy, gr);
+            glow.addColorStop(0, `rgba(255, 255, 255, ${0.7 * decay * flick})`);
+            glow.addColorStop(0.35, `rgba(191, 233, 255, ${0.35 * decay * flick})`);
+            glow.addColorStop(1, "rgba(127, 212, 255, 0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.ellipse(nx, cy, gr * 1.3, gr * 0.75, 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // particles
+        for (const p of particles) {
+            const f = (p.x - xe) / (W - xe);
+            const a = Math.max(0, 0.8 * (1 - f));
+            let color;
+            if (f < 0.12) {
+                color = `rgba(255, 244, 220, ${a})`;
+            } else if (f < 0.45) {
+                color = `rgba(255, 170, 80, ${a})`;
+            } else {
+                color = `rgba(255, 95, 70, ${a})`;
+            }
+            ctx.fillStyle = color;
+            const size = p.size * (1 + f * 1.4);
+            ctx.fillRect(p.x, p.y, size, size);
+        }
+
+        ctx.globalCompositeOperation = "source-over";
+    }
+
+    function drawRings() {
+        const sx = G.xe + G.Ls * 3.5;
+        for (const ring of rings) {
+            const alpha = Math.max(0, 0.45 * (1 - ring.r / (W * 0.75)));
+            ctx.strokeStyle = `rgba(127, 212, 255, ${alpha})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(sx, G.cy, Math.max(1, ring.r), Math.PI * 0.6, Math.PI * 1.4);
+            ctx.stroke();
+        }
+    }
+
+    function step(dt) {
+        t += dt / 60;
+        const { cy, xe, scale } = G;
+        const spawn = Math.round(6 * dt);
+        for (let i = 0; i < spawn; i++) {
+            particles.push({
+                x: xe,
+                eta: (Math.random() * 2 - 1) * 0.95,
+                vx: (3.0 + Math.random() * 2.6) * scale,
+                seed: Math.random() * 10,
+                size: 1.1 + Math.random() * 1.1,
+                y: cy
+            });
+        }
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx * dt;
+            const s = p.x - xe;
+            const turb = Math.sin(t * 4 + p.seed + p.x * 0.035) * s * 0.035 * (0.3 + Math.abs(p.eta));
+            p.y = cy + p.eta * envelope(p.x) + turb;
+            if (p.x > W + 10) {
+                particles.splice(i, 1);
+            }
+        }
+        ringTimer += dt;
+        if (ringTimer > 62) {
+            ringTimer = 0;
+            rings.push({ r: 4 });
+        }
+        for (let i = rings.length - 1; i >= 0; i--) {
+            rings[i].r += 1.5 * dt * scale;
+            if (rings[i].r > W * 0.75) {
+                rings.splice(i, 1);
+            }
+        }
+    }
+
+    function render() {
+        drawBackground();
+        drawRings();
+        drawPlume();
+        drawNozzle();
+    }
+
+    function loop(now) {
+        const dt = Math.max(0, Math.min(3, (now - last) / 16.67));
+        last = now;
+        if (running) {
+            step(dt);
+            render();
+        }
+        requestAnimationFrame(loop);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    for (let i = 0; i < 260; i++) {
+        step(1);
+    }
+
+    if (reduceMotion) {
+        render();
+        return;
+    }
+
+    new IntersectionObserver(entries => {
+        running = entries[0].isIntersecting;
+    }).observe(canvas);
+
+    requestAnimationFrame(loop);
+})();
 
 /* =========================================================
-   FIGHTER JET FLY-BY (once, on first scroll)
+   SUPERSONIC FLY-BY (with Mach cone)
 ========================================================= */
-const jet = document.getElementById("fighterJet");
-let jetX = -450;
-let jetY = window.innerHeight * 0.28;
-let targetX = -450;
-let targetY = jetY;
-let flying = false;
-let hasFlown = false;
+(() => {
+    const jet = document.getElementById("fighterJet");
+    if (reduceMotion) {
+        return;
+    }
+    let flying = false;
+    const triggers = { start: false, projects: false };
 
-window.addEventListener("scroll", () => {
-    if (!hasFlown && !flying && window.scrollY > 80) {
+    function fly() {
+        if (flying) {
+            return;
+        }
         flying = true;
+        const duration = 3400;
+        const startTime = performance.now();
+        const y0 = window.innerHeight * 0.32;
+        const y1 = window.innerHeight * 0.18;
         jet.style.opacity = "1";
-        jetX = -450;
-        targetY = window.innerHeight * 0.20;
-        targetX = window.innerWidth + 450;
-        requestAnimationFrame(animateJet);
-    }
-}, { passive: true });
 
-function animateJet() {
-    if (!flying) {
-        return;
+        function frame(now) {
+            const p = Math.min(1, (now - startTime) / duration);
+            const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            const x = -520 + (window.innerWidth + 1040) * eased;
+            const y = y0 + (y1 - y0) * p;
+            const bank = -4 - Math.sin(p * Math.PI) * 5;
+            jet.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${bank}deg)`;
+            jet.classList.toggle("supersonic", p > 0.28 && p < 0.82);
+            if (p < 1) {
+                requestAnimationFrame(frame);
+            } else {
+                jet.style.opacity = "0";
+                jet.classList.remove("supersonic");
+                flying = false;
+            }
+        }
+
+        requestAnimationFrame(frame);
     }
-    jetX += (targetX + 50 - jetX) * 0.020;
-    jetY += (targetY - jetY) * 0.012;
-    const progress = (jetX + 450) / (window.innerWidth + 900);
-    const rotation = -5 - Math.sin(progress * Math.PI) * 7;
-    jet.style.transform = `translate3d(${jetX}px, ${jetY}px, 0) rotate(${rotation}deg)`;
-    if (jetX > window.innerWidth + 420) {
-        flying = false;
-        hasFlown = true;
-        jet.style.opacity = "0";
-        return;
-    }
-    requestAnimationFrame(animateJet);
-}
+
+    window.addEventListener("scroll", () => {
+        if (!triggers.start && window.scrollY > 120) {
+            triggers.start = true;
+            fly();
+        }
+    }, { passive: true });
+
+    const projects = document.getElementById("projects");
+    new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !triggers.projects && triggers.start) {
+            triggers.projects = true;
+            setTimeout(fly, 400);
+        }
+    }, { threshold: 0.25 }).observe(projects);
+})();
 
 /* =========================================================
-   GRID PARALLAX
-========================================================= */
-const grid = document.querySelector(".space-grid");
-window.addEventListener("mousemove", (event) => {
-    const mx = event.clientX / window.innerWidth - 0.5;
-    const my = event.clientY / window.innerHeight - 0.5;
-    grid.style.transform =
-        `perspective(500px) rotateX(58deg) translate(${mx * 10}px, ${my * 10}px) scale(1.7)`;
-});
-
-/* =========================================================
-   NAV: mobile toggle, active link, progress, back-to-top
+   NAV, FLIGHT TRACK, PROGRESS, TIMELINE
 ========================================================= */
 const nav = document.getElementById("navbar");
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelectorAll(".nav-links a");
 const progressBar = document.querySelector(".scroll-progress");
 const toTop = document.querySelector(".to-top");
+const sections = [...document.querySelectorAll("main section[id]")];
+const track = document.querySelector(".flight-track");
+const trackRocket = document.querySelector(".track-rocket");
+const trackFill = document.querySelector(".track-fill");
+const altReadout = document.getElementById("altReadout");
+const machReadout = document.getElementById("machReadout");
+const timeline = document.querySelector(".timeline");
+const trackDots = [];
 
 navToggle.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
@@ -2506,13 +3559,38 @@ navLinks.forEach(link => {
     });
 });
 
-const sections = [...document.querySelectorAll("main section[id]")];
+sections.forEach(section => {
+    const dot = document.createElement("div");
+    dot.className = "track-dot";
+    const label = document.createElement("span");
+    label.textContent = section.id;
+    dot.appendChild(label);
+    dot.addEventListener("click", () => section.scrollIntoView({ behavior: "smooth" }));
+    track.appendChild(dot);
+    trackDots.push({ dot, section });
+});
+
+function layoutTrack() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    trackDots.forEach(({ dot, section }) => {
+        const frac = Math.min(1, Math.max(0, (section.offsetTop - 80) / maxScroll));
+        dot.style.bottom = `${frac * 100}%`;
+        dot.dataset.frac = frac;
+    });
+}
 
 function onScroll() {
     const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = `${(scrollTop / docHeight) * 100}%`;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, scrollTop / maxScroll) : 0;
+
+    progressBar.style.width = `${progress * 100}%`;
     toTop.classList.toggle("show", scrollTop > 600);
+
+    trackRocket.style.bottom = `${progress * 100}%`;
+    trackFill.style.height = `${progress * 100}%`;
+    altReadout.textContent = Math.round(progress * 408);
+    machReadout.textContent = (progress * 25).toFixed(1);
 
     let current = "";
     for (const section of sections) {
@@ -2523,13 +3601,32 @@ function onScroll() {
     navLinks.forEach(link => {
         link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
     });
+    trackDots.forEach(({ dot, section }) => {
+        dot.classList.toggle("passed", progress + 0.001 >= parseFloat(dot.dataset.frac || 0));
+        dot.classList.toggle("current", section.id === current);
+    });
+
+    if (timeline) {
+        const rect = timeline.getBoundingClientRect();
+        const seen = (window.innerHeight * 0.7 - rect.top) / rect.height;
+        timeline.style.setProperty("--tl-progress", `${Math.min(1, Math.max(0, seen)) * 100}%`);
+    }
 }
 
 window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", () => {
+    layoutTrack();
+    onScroll();
+});
+window.addEventListener("load", () => {
+    layoutTrack();
+    onScroll();
+});
+layoutTrack();
 onScroll();
 
 /* =========================================================
-   REVEAL ON SCROLL
+   REVEAL + COUNT-UP
 ========================================================= */
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -2541,6 +3638,34 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+function countUp(el) {
+    const target = parseFloat(el.dataset.to);
+    const decimals = parseInt(el.dataset.dec || "0", 10);
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) {
+            requestAnimationFrame(tick);
+        }
+    }
+    requestAnimationFrame(tick);
+}
+
+if (!reduceMotion) {
+    const countObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                countUp(entry.target);
+                countObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".count").forEach(el => countObserver.observe(el));
+}
 
 /* =========================================================
    HERO ROTATING TEXT
@@ -2556,10 +3681,8 @@ const rotator = document.getElementById("rotator");
 let phraseIndex = 0;
 let charIndex = phrases[0].length;
 let deleting = true;
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function typeLoop() {
-    const phrase = phrases[phraseIndex];
     if (deleting) {
         charIndex--;
         if (charIndex <= 0) {
@@ -2584,6 +3707,65 @@ if (!reduceMotion) {
 }
 
 /* =========================================================
+   CONTACT: ROCKET LAUNCH
+========================================================= */
+(() => {
+    const pad = document.getElementById("launchPad");
+    const hint = document.getElementById("launchHint");
+    const rocket = pad.querySelector(".launch-rocket");
+    let busy = false;
+
+    function reset() {
+        rocket.style.transition = "none";
+        pad.classList.remove("ignite", "liftoff");
+        void rocket.offsetWidth;
+        rocket.style.transition = "";
+    }
+
+    function launch() {
+        if (busy || reduceMotion) {
+            return;
+        }
+        busy = true;
+        reset();
+        let n = 3;
+        hint.innerHTML = `T-minus <b>${n}</b>`;
+        const timer = setInterval(() => {
+            n--;
+            if (n > 0) {
+                hint.innerHTML = `T-minus <b>${n}</b>`;
+                return;
+            }
+            clearInterval(timer);
+            hint.innerHTML = "<b>Ignition</b>";
+            pad.classList.add("ignite");
+            setTimeout(() => {
+                hint.innerHTML = "<b>Liftoff</b> — let's build something";
+                pad.classList.add("liftoff");
+            }, 900);
+            setTimeout(() => {
+                reset();
+                hint.innerHTML = "Click the pad to relaunch";
+                busy = false;
+            }, 4600);
+        }, 550);
+    }
+
+    pad.addEventListener("click", launch);
+
+    if (reduceMotion) {
+        hint.textContent = "Ready for launch";
+        return;
+    }
+
+    new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+            launch();
+        }
+    }, { threshold: 0.8 }).observe(pad);
+})();
+
+/* =========================================================
    PROJECT FILTERS
 ========================================================= */
 const filterButtons = document.querySelectorAll(".filter");
@@ -2601,6 +3783,7 @@ filterButtons.forEach(button => {
                 card.classList.add("visible");
             }
         });
+        layoutTrack();
     });
 });
 
