@@ -1437,7 +1437,8 @@ section {
     background: #0b1222;
 }
 
-.gallery img {
+.gallery img,
+.gallery video {
     width: 100%;
     max-height: 300px;
     object-fit: contain;
@@ -2248,11 +2249,11 @@ footer .mono {
                     <h3>ARDB–DRDO Funded Research Project</h3>
                     <span class="date">Jul 2026 – Present</span>
                 </div>
-                <div class="company">Aeroacoustics of Supersonic Jets · Dept. of Aerospace Engineering, IIT Kharagpur</div>
+                <div class="company">Aeroacoustics &amp; Noise Mitigation of Supersonic Jets (2026–2028) · Dept. of Aerospace Engineering, IIT Kharagpur</div>
                 <ul>
                     <li>Working under Prof. Mrinal Kaushik on supersonic jet noise for a project funded by the <strong>Aeronautics Research &amp; Development Board (ARDB), DRDO</strong>.</li>
                     <li>Running 3D <strong>WALE-LES + permeable FW-H</strong> simulations of closely spaced twin supersonic jets on the <strong>PARAM Shakti</strong> supercomputer (2.2 M cells, 120 MPI ranks).</li>
-                    <li>Studying shock-cell structure, screech feedback and far-field directivity to support jet-noise mitigation concepts.</li>
+                    <li>Studying shock-cell coupling, screech feedback and far-field directivity; leading a finite-lip, 10–14 M-cell redesign to capture screech for jet-noise mitigation studies.</li>
                 </ul>
             </div>
 
@@ -2346,15 +2347,15 @@ footer .mono {
             <!-- ============ 1. TWIN JETS (THESIS) ============ -->
             <article class="project-card reveal" data-cat="cfd acoustics hpc" tabindex="0" role="button">
                 <div class="thumb">
-                    <img src="assets/img/twinjet-mach-cover.jpg" alt="Mid-plane Mach-number contour of the 3D twin supersonic jet LES" loading="lazy">
+                    <img src="assets/img/twinjet-cover.jpg" alt="Instantaneous Mach-number field of closely spaced twin supersonic jets with shock cells" loading="lazy">
                     <span class="badge live">ARDB–DRDO · M.Tech thesis</span>
                 </div>
                 <div class="project-body">
                     <div class="project-meta">Jul 2026 – Present · IIT Kharagpur</div>
                     <h3>Aeroacoustics of Closely Spaced Supersonic Twin Jets</h3>
                     <p>
-                        3D WALE-LES of twin C-D supersonic jets (S/D<sub>e</sub> ≈ 1.58, NPR 4.0) in ANSYS Fluent with a
-                        permeable FW-H surface — 2.2 M polyhedral cells on 120 MPI ranks, PARAM Shakti.
+                        LES + permeable FW-H framework for twin C-D jets (S/D<sub>e</sub> ≈ 1.58, M<sub>d</sub> ≈ 1.4) —
+                        from 2D benchmarks to a 2.2 M-cell 3D WALE-LES on 120 cores of PARAM Shakti, and a finite-lip redesign for screech.
                     </p>
                     <span class="highlight">Far-field OASPL 172.7 dB (0°) → 143.0 dB (90°)</span>
                     <div class="tags">
@@ -2366,44 +2367,68 @@ footer .mono {
                     <span class="more">View details →</span>
                 </div>
                 <div class="project-details">
-                    <div class="project-meta">ARDB–DRDO funded · M.Tech thesis · Jul 2026 – Present</div>
+                    <div class="project-meta">M.Tech thesis · part of an ARDB–DRDO funded project on supersonic jet-noise mitigation (2026–2028) · Guide: Prof. Mrinal Kaushik</div>
                     <h3>Computational Investigation of Closely Spaced Supersonic Twin-Jet Aeroacoustics Using LES and the FW-H Analogy</h3>
                     <div class="kpis">
-                        <div class="kpi"><strong>2.198 M</strong><span>polyhedral cells</span></div>
-                        <div class="kpi"><strong>120</strong><span>MPI ranks (PARAM Shakti)</span></div>
-                        <div class="kpi"><strong>NPR 4.0</strong><span>M<sub>e</sub> = 1.384, under-expanded</span></div>
+                        <div class="kpi"><strong>S/D<sub>e</sub> 1.58</strong><span>twin C-D nozzles, M<sub>d</sub> ≈ 1.4</span></div>
+                        <div class="kpi"><strong>2.198 M</strong><span>polyhedral cells, 12 prism layers</span></div>
+                        <div class="kpi"><strong>120</strong><span>cores on PARAM Shakti</span></div>
                         <div class="kpi"><strong>172.7 dB</strong><span>peak OASPL, θ = 0°, r = 20D<sub>e</sub></span></div>
                     </div>
-                    <h4>Motivation</h4>
+
+                    <div class="gallery" style="margin-top:22px">
+                        <figure class="wide dark">
+                            <video src="assets/img/twinjet-2d-transient.mp4" poster="assets/img/twinjet-2d-mach.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;display:block;max-height:420px;background:#000"></video>
+                            <figcaption>2D planar twin-jet transient (NPR ≈ 4): Mach-number animation showing twin cores, shock cells, early merging and plume flapping</figcaption>
+                        </figure>
+                    </div>
+
+                    <h4>Why twin supersonic jets?</h4>
                     <p>
-                        Closely spaced twin supersonic exhausts on tactical aircraft and multi-engine launch vehicles interact
-                        through their shear layers and shock cells, producing dynamic loads above 170 dB that threaten aft
-                        structures with sonic fatigue. Predicting this needs scale-resolving turbulence modelling coupled with
-                        far-field acoustic projection.
+                        Closely spaced twin nozzles (F-15E, B-1B, multi-engine launchers) cut aft-body drag and save packaging space,
+                        but coupled screech and shock-cell interaction drive near-field loads above 170 dB — causing sonic-fatigue
+                        cracking of aft panels and nozzle flaps and hazards for ground crews. Tightly spaced (S/D<sub>e</sub> &lt; 1.6)
+                        circular C-D twin jets have very little 3D LES aeroacoustic data.
                     </p>
-                    <h4>What I did</h4>
+
+                    <h4>Study path</h4>
                     <ul>
-                        <li>Validated the CAA workflow step-by-step: a 2D cylinder vortex-shedding case, then a <strong>2D axisymmetric single-jet benchmark</strong> with a permeable FW-H surface (density-based Roe-FDS).</li>
-                        <li>Designed a compact circular C-D nozzle (D<sub>e</sub> = 9.503 mm, A<sub>e</sub>/A<sub>t</sub> = 1.115) for tight twin packaging and checked it with 2D SST k-ω RANS.</li>
-                        <li>Built the 3D twin-jet domain and a <strong>2.198 M-cell polyhedral mesh</strong>; ran <strong>WALE-LES</strong> (Δt = 1 µs) for 9,950 steps on <strong>120 MPI ranks</strong> with checkpointed Slurm restarts.</li>
-                        <li>Confirmed symmetric under-expanded operation (M<sub>e</sub> = 1.384, P<sub>e</sub>/P<sub>a</sub> = 1.274, &lt; 0.002 % inter-nozzle mass-flow deviation).</li>
-                        <li>Showed that removing the first 1.5 ms start-up transient is essential — it otherwise inflates OASPL by <strong>5.8–12.0 dB</strong>.</li>
-                        <li>Post-transient spectra show strong downstream beaming and a broad <strong>4–6 kHz</strong> hump with no locked screech tone; diagnosed the causes (e.g. knife-edge nozzle lip) and planned a higher-resolution follow-up.</li>
+                        <li><strong>CAA foundation:</strong> 2D cylinder vortex-shedding benchmark to verify the full chain — unsteady CFD → FW-H sources → receivers → FFT.</li>
+                        <li><strong>2D single-jet benchmark (M<sub>d</sub> ≈ 1.6, NPR 6):</strong> density-based Roe-FDS, Δt = 0.2 µs × 15,000 steps; OASPL 156.0 → 147.8 dB from 30° to 75° (convective beaming) and a ≈ 15 kHz candidate tone confirmed by a near-field probe.</li>
+                        <li><strong>Compact M<sub>d</sub> ≈ 1.4 C-D nozzle</strong> sized from isentropic area–Mach relations (D<sub>e</sub> = 9.503 mm, A<sub>e</sub>/A<sub>t</sub> = 1.115) to fit 15 mm spacing; SST k-ω check: M<sub>e</sub> = 1.326, &gt; 6 shock cells to 14.7D<sub>e</sub>.</li>
+                        <li><strong>2D planar twin jet (S/D<sub>e</sub> = 1.58):</strong> gap base suction 0.68P<sub>a</sub>, inner shocks meet on the symmetry line at x/D<sub>e</sub> = 2.74 (1.57P<sub>a</sub>), phase-locked coupled shock train with L<sub>s</sub> ≈ 5D<sub>e</sub>; transient run shows symmetric exits within 0.2 %.</li>
+                        <li><strong>3D twin-jet WALE-LES:</strong> 2,197,800 polyhedral cells (y<sub>1</sub> = 0.02 mm), NPR 4, Δt = 1 µs, 9,950 steps on 120 cores with Slurm checkpoint/restart; exit M<sub>e</sub> = 1.384, ṁ = 0.1202 kg/s, &lt; 0.002 % nozzle-to-nozzle difference.</li>
+                        <li><strong>Noise capture:</strong> permeable FW-H cylinder around both plumes, 7 receivers at r = 20D<sub>e</sub>, θ = 0°–90°; discard t &lt; 1.5 ms → mean removal → Hanning → FFT → PSD / OASPL.</li>
                     </ul>
+
+                    <h4>Key findings</h4>
+                    <ul>
+                        <li>Start-up transient must be removed — otherwise OASPL is inflated by <strong>5.8–12 dB</strong>.</li>
+                        <li>Strong aft beaming: <strong>172.7 dB at 0° → 143.0 dB at 90°</strong>; energy concentrated at 4–11 kHz (St ≈ 0.1–0.25), typical of large-scale mixing noise; 30°–60° directivity within ~2 dB of convective-amplification theory.</li>
+                        <li><strong>Why no screech?</strong> Diagnosed four causes — zero-thickness lip (no receptivity), mesh dissipation of shock cells 3–5, short record (Δf ≈ 117 Hz) and no upstream observers (screech radiates at 120°–165°).</li>
+                        <li><strong>Redesign in progress:</strong> finite lip t<sub>lip</sub> ≈ 0.5 mm, enlarged domain with upstream arc, nested refinement (0.20 mm plume/gap, 0.40 mm acoustic corridor, f<sub>max</sub> ≈ 56 kHz), 10–14 M cells, open-collar FW-H, scripted STEP → PyFluent meshing pipeline.</li>
+                    </ul>
+
                     <h4>Figures</h4>
                     <div class="gallery">
-                        <figure class="wide"><img src="assets/img/twinjet-mach.jpg" alt="Mach-number contour" loading="lazy"><figcaption>Mid-plane Mach-number contour, 3D twin-jet WALE-LES (NPR 4.0)</figcaption></figure>
-                        <figure class="dark"><img src="assets/img/twinjet-mesh.jpg" alt="Polyhedral mesh" loading="lazy"><figcaption>2.198 M-cell polyhedral mesh</figcaption></figure>
-                        <figure><img src="assets/img/twinjet-domain.jpg" alt="Computational domain" loading="lazy"><figcaption>Twin-nozzle CAD and computational domain</figcaption></figure>
-                        <figure><img src="assets/img/twinjet-oaspl.jpg" alt="OASPL directivity" loading="lazy"><figcaption>OASPL directivity — full record vs post-transient</figcaption></figure>
-                        <figure><img src="assets/img/twinjet-psd.jpg" alt="Acoustic PSD" loading="lazy"><figcaption>FW-H acoustic PSD at far-field receivers</figcaption></figure>
-                        <figure class="wide"><img src="assets/img/twinjet-nearfield.jpg" alt="Near-field shock diamonds" loading="lazy"><figcaption>Near-field shock diamonds and inter-jet interaction (2D planar study)</figcaption></figure>
+                        <figure class="wide dark"><img src="assets/img/twinjet-mach.jpg" alt="3D LES Mach contour" loading="lazy"><figcaption>3D twin-jet WALE-LES: mid-plane Mach number (NPR 4.0)</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-screech-loop.jpg" alt="Screech feedback loop" loading="lazy"><figcaption>Screech feedback loop in an under-expanded jet (Powell), schematic</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-spacing-regimes.jpg" alt="Twin-jet coupling regimes vs spacing" loading="lazy"><figcaption>Twin-jet coupling regimes vs spacing — present study at S/D<sub>e</sub> = 1.58</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-domain.jpg" alt="3D domain" loading="lazy"><figcaption>Twin C-D barrels, nested permeable FW-H cylinder, outer domain</figcaption></figure>
+                        <figure class="dark"><img src="assets/img/twinjet-mesh-closeup.jpg" alt="Mesh close-up" loading="lazy"><figcaption>Polyhedral mesh close-up at the twin exits</figcaption></figure>
+                        <figure class="wide"><img src="assets/img/twinjet-nearfield.jpg" alt="Near-field shock diamonds" loading="lazy"><figcaption>2D planar twin jet: near-field shock diamonds, inter-jet interaction and plume pressure decay</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-oaspl-compare.jpg" alt="OASPL comparison" loading="lazy"><figcaption>OASPL directivity: 3D twin-jet LES (raw vs post-transient) vs 2D single jet</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-psd.jpg" alt="Acoustic PSD" loading="lazy"><figcaption>Post-transient FW-H PSD at all 7 receivers</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-redesign-domain.jpg" alt="Redesign domain" loading="lazy"><figcaption>Finite-lip redesign: plenum, enlarged box, nested refinement cylinders</figcaption></figure>
+                        <figure><img src="assets/img/twinjet-redesign-cells.jpg" alt="Cell size comparison" loading="lazy"><figcaption>Cell size by zone: baseline (2.2 M) vs redesign (10–14 M)</figcaption></figure>
                     </div>
                     <div class="tags">
                         <span class="tag">ANSYS Fluent 2024 R2</span>
                         <span class="tag">WALE-LES</span>
                         <span class="tag">Permeable FW-H</span>
+                        <span class="tag">Roe-FDS</span>
                         <span class="tag">Polyhedral meshing</span>
+                        <span class="tag">PyFluent</span>
                         <span class="tag">PARAM Shakti · Slurm</span>
                         <span class="tag">Python post-processing</span>
                     </div>
@@ -3817,6 +3842,7 @@ function openModal(card) {
 }
 
 function closeModal() {
+    modalContent.querySelectorAll("video").forEach(v => v.pause());
     modal.classList.remove("open");
     document.body.style.overflow = "";
     if (lastFocused) {
