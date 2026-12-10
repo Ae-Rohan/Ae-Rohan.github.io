@@ -9,7 +9,7 @@
 <meta name="description"
       content="Rohan Salunkhe — M.Tech Aerospace Engineering, IIT Kharagpur. CFD, LES aeroacoustics of supersonic jets, turbomachinery, gas-turbine propulsion and HPC. Projects, experience and resume.">
 <meta name="author" content="Rohan Salunkhe">
-<meta name="theme-color" content="#05070d">
+<meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rohan Salunkhe | Aerospace Engineer">
@@ -2024,6 +2024,293 @@ footer .mono {
         display: none !important;
     }
 }
+
+/* =========================================================
+   LIGHT PROFESSIONAL THEME (white background)
+========================================================= */
+:root {
+    --bg: #ffffff;
+    --bg2: #f5f7fb;
+    --panel: #ffffff;
+    --text: #0f1b2d;
+    --muted: #55637a;
+    --ice: #0b6fb8;
+    --ice2: #0a4f86;
+    --burn: #e8590c;
+    --burn2: #c2500a;
+    --plasma: #e03131;
+    --border: rgba(15, 30, 60, 0.12);
+    --border-hot: rgba(232, 89, 12, 0.45);
+    --grad-text: linear-gradient(90deg, #0b3d91 0%, #0b6fb8 40%, #e8590c 80%, #ff8a3d 100%);
+    --shadow: 0 10px 30px rgba(15, 30, 60, 0.08);
+}
+
+html {
+    background: #ffffff;
+}
+
+body {
+    background:
+        radial-gradient(1100px 520px at 88% -8%, rgba(232, 89, 12, 0.06), transparent 60%),
+        radial-gradient(900px 600px at -10% 30%, rgba(11, 111, 184, 0.06), transparent 60%),
+        #ffffff;
+}
+
+::selection {
+    background: rgba(11, 111, 184, 0.2);
+}
+
+.bg-grid {
+    opacity: 1;
+    background-image:
+        linear-gradient(rgba(15, 30, 60, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 30, 60, 0.035) 1px, transparent 1px);
+}
+
+/* nav */
+nav {
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 1px 0 rgba(15, 30, 60, 0.06);
+}
+
+.nav-links .nav-cta,
+.nav-links .nav-cta:hover {
+    color: #ffffff;
+}
+
+.logo-mark path:first-of-type,
+.track-rocket svg path:first-of-type,
+.launch-rocket svg path:first-of-type {
+    fill: #1f3a5f;
+}
+
+/* buttons */
+.btn-primary {
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(232, 89, 12, 0.25);
+}
+
+.btn-outline {
+    background: #ffffff;
+    color: var(--text);
+    border-color: rgba(15, 30, 60, 0.2);
+}
+
+.btn-outline:hover {
+    border-color: var(--ice);
+    color: var(--ice);
+    box-shadow: 0 6px 18px rgba(11, 111, 184, 0.14);
+}
+
+.filter {
+    background: #ffffff;
+}
+
+.filter.active {
+    color: #ffffff;
+}
+
+/* hero */
+.hero-name-bg {
+    -webkit-text-stroke: 1px rgba(15, 30, 60, 0.06);
+}
+
+.hero-status {
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+.test-cell {
+    border-color: rgba(15, 30, 60, 0.25);
+    box-shadow: 0 24px 60px rgba(15, 30, 60, 0.22);
+}
+
+.cell-hud.bottom {
+    color: #93a1b8;
+}
+
+.cell-hud.bottom b {
+    color: #ffb547;
+}
+
+.stat {
+    background: #ffffff;
+    box-shadow: var(--shadow);
+    backdrop-filter: none;
+}
+
+/* cards */
+.card,
+.project-card,
+.skill-card {
+    background: #ffffff;
+    box-shadow: var(--shadow);
+    backdrop-filter: none;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+    box-shadow: 0 22px 48px rgba(15, 30, 60, 0.16);
+}
+
+.skill-card:hover {
+    border-color: rgba(11, 111, 184, 0.4);
+}
+
+.projects {
+    background: linear-gradient(180deg, transparent, #f5f7fb 12%, #f5f7fb 88%, transparent);
+}
+
+.thumb {
+    background: #eef2f7;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(11, 111, 184, 0.45);
+    color: #0a4f86;
+}
+
+.badge.live {
+    border-color: rgba(232, 89, 12, 0.6);
+    color: #c2500a;
+}
+
+.tag {
+    background: #f1f6fb;
+    border-color: rgba(11, 111, 184, 0.2);
+}
+
+.chip {
+    background: #f1f6fb;
+    border-color: rgba(11, 111, 184, 0.22);
+}
+
+.chip:hover {
+    background: #fff3ea;
+}
+
+.timeline-item::before {
+    box-shadow: 0 0 0 4px rgba(11, 111, 184, 0.12);
+}
+
+/* modal */
+.modal {
+    background: rgba(15, 27, 45, 0.55);
+}
+
+.modal-box {
+    background: #ffffff;
+    border-color: rgba(15, 30, 60, 0.14);
+    box-shadow: 0 40px 100px rgba(15, 30, 60, 0.35);
+}
+
+.modal-close {
+    background: #f5f7fb;
+}
+
+.kpi {
+    background: #f7f9fc;
+}
+
+.gallery figure {
+    border-color: rgba(15, 30, 60, 0.14);
+}
+
+.gallery figcaption {
+    background: #f5f7fb;
+    color: var(--muted);
+    border-top: 1px solid rgba(15, 30, 60, 0.08);
+}
+
+/* resume */
+.resume-frame {
+    background: #f5f7fb;
+    border-color: rgba(15, 30, 60, 0.18);
+    box-shadow: 0 24px 60px rgba(15, 30, 60, 0.16);
+}
+
+/* flight track */
+.track-line {
+    background: repeating-linear-gradient(180deg, rgba(15, 30, 60, 0.28) 0 4px, transparent 4px 9px);
+}
+
+.track-dot {
+    border-color: rgba(15, 30, 60, 0.4);
+}
+
+.track-rocket svg,
+.launch-rocket svg {
+    filter: drop-shadow(0 2px 4px rgba(15, 30, 60, 0.3));
+}
+
+/* fly-by jet */
+#fighterJet {
+    color: rgba(31, 58, 95, 0.85);
+    filter: drop-shadow(0 6px 10px rgba(15, 30, 60, 0.25));
+}
+
+.jet-highlight { fill: rgba(255, 255, 255, 0.45); }
+.jet-engine { fill: rgba(15, 27, 45, 0.95); }
+
+.mach-line {
+    background: linear-gradient(90deg, rgba(11, 111, 184, 0), rgba(11, 111, 184, 0.6));
+}
+
+.vapor-cone {
+    border-left-color: rgba(120, 140, 170, 0.55);
+}
+
+.jet-diamonds {
+    background: repeating-linear-gradient(90deg, rgba(11, 111, 184, 0.9) 0 3px, transparent 3px 16px);
+}
+
+/* dividers */
+.shock-divider {
+    opacity: 1;
+}
+
+.shock-divider .flow {
+    stroke: #b8c6d8;
+}
+
+.shock-divider path:not(.flow) {
+    stroke: #e8590c;
+}
+
+/* launch pad */
+.pad-base {
+    background: linear-gradient(90deg, #9aa7ba, #5a6780, #9aa7ba);
+}
+
+.pad-tower {
+    background: repeating-linear-gradient(45deg, rgba(60, 75, 100, 0.6) 0 2px, transparent 2px 9px);
+    border-color: rgba(60, 75, 100, 0.7);
+}
+
+.smoke {
+    background: radial-gradient(circle, rgba(140, 150, 168, 0.55), rgba(140, 150, 168, 0) 70%);
+}
+
+/* footer */
+footer {
+    background: #f5f7fb;
+}
+
+footer .mono {
+    color: #7c8aa0;
+}
+
+.to-top {
+    background: #ffffff;
+    box-shadow: var(--shadow);
+}
+
+@media (max-width: 860px) {
+    .nav-links {
+        background: rgba(255, 255, 255, 0.98);
+    }
+}
 </style>
 </head>
 
@@ -3228,8 +3515,8 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
             const len = 1 + speed * 6;
             const alpha = 0.25 + s.z * 0.55;
             ctx.strokeStyle = s.warm
-                ? `rgba(255, 181, 71, ${alpha * 0.8})`
-                : `rgba(191, 233, 255, ${alpha})`;
+                ? `rgba(232, 89, 12, ${alpha * 0.35})`
+                : `rgba(31, 58, 95, ${alpha * 0.28})`;
             ctx.lineWidth = s.z * 1.4;
             ctx.beginPath();
             ctx.moveTo(s.x, s.y);
