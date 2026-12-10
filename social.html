@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social | Rohan Salunkhe — Aeroscapes</title>
+<meta name="description" content="Rohan Salunkhe on Instagram (@aeroscapes.co) and Pinterest (Aero_han).">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cpath d='M32 6 C40 14 42 26 40 40 L24 40 C22 26 24 14 32 6 Z' fill='%23e9f1fb'/%3E%3Cpath d='M26 40 L32 58 L38 40 Z' fill='%23ff8a3d'/%3E%3Ccircle cx='32' cy='22' r='4' fill='%237fd4ff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --text: #0f1b2d;
+    --muted: #55637a;
+    --ice: #0b6fb8;
+    --burn: #e8590c;
+    --border: rgba(15, 30, 60, 0.12);
+    --grad-burn: linear-gradient(135deg, #ffc65c 0%, #ff8a3d 55%, #ff5a4e 100%);
+    --shadow: 0 10px 30px rgba(15, 30, 60, 0.08);
+    --max-width: 1200px;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background:
+        radial-gradient(1100px 520px at 88% -8%, rgba(232, 89, 12, 0.06), transparent 60%),
+        radial-gradient(900px 600px at -10% 30%, rgba(11, 111, 184, 0.06), transparent 60%),
+        #ffffff;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: var(--max-width);
+    height: 68px;
+    margin: auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo svg {
+    width: 26px;
+    height: 26px;
+}
+
+.logo span span {
+    background: var(--grad-burn);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(15, 30, 60, 0.2);
+    background: #fff;
+    transition: border-color 0.25s, color 0.25s, transform 0.25s;
+}
+
+.back:hover {
+    border-color: var(--ice);
+    color: var(--ice);
+    transform: translateX(-3px);
+}
+
+main {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 64px 25px 90px;
+}
+
+.label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--ice);
+    margin-bottom: 12px;
+}
+
+.label b {
+    color: var(--burn);
+    font-weight: 500;
+}
+
+h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #0b3d91, #0b6fb8 45%, #e8590c 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.intro {
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 44px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 26px;
+    align-items: start;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-title svg {
+    width: 30px;
+    height: 30px;
+    flex: none;
+}
+
+.panel-title h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    line-height: 1.2;
+}
+
+.panel-title small {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.open {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ice);
+    white-space: nowrap;
+}
+
+.open:hover {
+    color: var(--burn);
+}
+
+.panel-body {
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    min-height: 420px;
+}
+
+.panel-body .instagram-media {
+    margin: 0 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 540px !important;
+}
+
+.note {
+    margin-top: 26px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.fallback {
+    align-self: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    background: #f5f7fb;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding-top: 44px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="index.html" class="logo" aria-label="AEROHAN home">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 4 C41 13 43 27 41 40 L23 40 C21 27 23 13 32 4 Z" fill="#1f3a5f"/>
+                <path d="M23 34 L14 46 L23 43 Z M41 34 L50 46 L41 43 Z" fill="#93a1b8"/>
+                <path d="M25 42 L32 60 L39 42 Z" fill="#ff8a3d"/>
+                <circle cx="32" cy="20" r="4" fill="#7fd4ff"/>
+            </svg>
+            <span>AERO<span>HAN</span></span>
+        </a>
+        <a href="index.html" class="back">← Back to portfolio</a>
+    </div>
+</nav>
+
+<main>
+    <div class="label">// <b>Social</b> · Aeroscapes</div>
+    <h1>Beyond the <span>simulations.</span></h1>
+    <p class="intro">
+        Photography, places and ideas I collect outside of work — browse my Instagram and Pinterest right here.
+    </p>
+
+    <div class="grid">
+
+        <!-- INSTAGRAM -->
+        <section class="panel">
+            <div class="panel-head">
+                <div class="panel-title">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+                                <stop offset="0" stop-color="#feda75"/>
+                                <stop offset="0.35" stop-color="#fa7e1e"/>
+                                <stop offset="0.6" stop-color="#d62976"/>
+                                <stop offset="0.85" stop-color="#962fbf"/>
+                                <stop offset="1" stop-color="#4f5bd5"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/>
+                        <circle cx="12" cy="12" r="4.4" fill="none" stroke="#fff" stroke-width="1.8"/>
+                        <circle cx="17.4" cy="6.6" r="1.2" fill="#fff"/>
+                    </svg>
+                    <div>
+                        <h2>Instagram</h2>
+                        <small>@aeroscapes.co</small>
+                    </div>
+                </div>
+                <a class="open" href="https://www.instagram.com/aeroscapes.co/" target="_blank" rel="noopener">Open profile ↗</a>
+            </div>
+            <div class="panel-body">
+                <blockquote class="instagram-media"
+                            data-instgrm-permalink="https://www.instagram.com/aeroscapes.co/"
+                            data-instgrm-version="14"
+                            style="background:#fff;border:0;margin:0;padding:0;width:100%;">
+                    <div class="fallback">
+                        Loading Instagram…<br>
+                        <a class="open" href="https://www.instagram.com/aeroscapes.co/" target="_blank" rel="noopener">View @aeroscapes.co on Instagram ↗</a>
+                    </div>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- PINTEREST -->
+        <section class="panel">
+            <div class="panel-head">
+                <div class="panel-title">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="11" fill="#e60023"/>
+                        <text x="12" y="17.2" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="15" fill="#fff">P</text>
+                    </svg>
+                    <div>
+                        <h2>Pinterest</h2>
+                        <small>Aero_han</small>
+                    </div>
+                </div>
+                <a class="open" href="https://www.pinterest.com/Aero_han/" target="_blank" rel="noopener">Open profile ↗</a>
+            </div>
+            <div class="panel-body">
+                <a data-pin-do="embedUser"
+                   data-pin-board-width="640"
+                   data-pin-scale-height="560"
+                   data-pin-scale-width="120"
+                   href="https://www.pinterest.com/Aero_han/">
+                    <span class="fallback">Loading Pinterest…</span>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <p class="note">
+        Feeds are shown with the official Instagram and Pinterest embeds. Opening an individual post or pin takes you to that platform in a new tab.
+    </p>
+</main>
+
+<footer>
+    © <span id="year">2026</span> Rohan Salunkhe · <a href="index.html" style="color:#0b6fb8">ae-rohan.github.io</a>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+<script async src="https://www.instagram.com/embed.js"></script>
+<script async defer src="https://assets.pinterest.com/js/pinit.js"></script>
+
+</body>
+</html>
